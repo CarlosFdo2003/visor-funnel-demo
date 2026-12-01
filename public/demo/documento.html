@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Documento demo</title>
+<style>
+  :root { --verde: #16A34A; --tinta: #0A0E27; --gris: #64748B; --borde: #E2E8F0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #F1F5F9; font-family: Lato, system-ui, sans-serif; color: var(--tinta); padding: 32px 16px; }
+  .hoja { max-width: 720px; margin: 0 auto; background: #fff; border: 1px solid var(--borde); border-top: 8px solid var(--verde); border-radius: 8px; padding: 40px 48px; position: relative; overflow: hidden; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--gris); font-size: 13px; margin: 0 0 28px; }
+  .linea { height: 10px; background: #F1F5F9; border-radius: 4px; margin: 10px 0; }
+  .linea.c { width: 70%; } .linea.m { width: 85%; }
+  .firma { margin-top: 36px; display: flex; gap: 32px; flex-wrap: wrap; }
+  .firma div { flex: 1; min-width: 200px; border-top: 1px solid #94A3B8; padding-top: 6px; font-size: 12px; color: var(--gris); }
+  .estado { display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 20px; }
+  .ok { background: #DCFCE1; color: #15803D; } .pend { background: #FEF3C7; color: #D97706; }
+  .sello { position: absolute; right: -40px; top: 40px; transform: rotate(18deg); background: #DC2626; color: #fff; font-weight: 900; letter-spacing: 3px; padding: 6px 60px; font-size: 13px; }
+  .btn { display: inline-block; margin-top: 24px; background: var(--verde); color: #fff; border: 0; padding: 10px 20px; border-radius: 8px; font-weight: 700; cursor: not-allowed; opacity: .85; }
+  .nota { max-width: 720px; margin: 16px auto 0; font-size: 12px; color: var(--gris); text-align: center; }
+  @media (max-width: 560px) { .hoja { padding: 28px 22px; } }
+</style>
+</head>
+<body>
+  <div class="hoja">
+    <div class="sello">DEMO</div>
+    <h1 id="titulo">Documento</h1>
+    <p class="sub" id="sub"></p>
+    <span class="estado" id="estado"></span>
+    <div class="linea"></div><div class="linea m"></div><div class="linea"></div><div class="linea c"></div>
+    <div class="linea m"></div><div class="linea"></div><div class="linea c"></div>
+    <div id="extra"></div>
+  </div>
+  <p class="nota">Documento ficticio de la demo del Visor Funnel Operativo. En producción este enlace abre el documento real en el proveedor de firma o en Drive.</p>
+<script>
+  const p = new URLSearchParams(location.search)
+  const tipo = p.get('tipo') || 'documento'
+  const id = (p.get('id') || '').replace(/\D/g, '')
+  const T = {
+    'contrato':        ['Contrato de financiación en cuotas', 'Firmado electrónicamente', 'ok', true],
+    'firma-contrato':  ['Contrato de financiación en cuotas', 'Pendiente de firma del cliente', 'pend', false],
+    'gm':              ['Contrato de garantía mobiliaria', 'Firmado electrónicamente', 'ok', true],
+    'firma-gm':        ['Contrato de garantía mobiliaria', 'Pendiente de firma del cliente', 'pend', false],
+    'comprobante':     ['Comprobante de transferencia al partner', 'Transferencia exitosa', 'ok', null],
+  }[tipo] || ['Documento', 'Demo', 'ok', null]
+  document.getElementById('titulo').textContent = T[0]
+  document.getElementById('sub').textContent = 'Solicitud #' + id + ' · Platam Pay'
+  const e = document.getElementById('estado'); e.textContent = T[1]; e.className = 'estado ' + T[2]
+  const extra = document.getElementById('extra')
+  if (T[3] === true) extra.innerHTML = '<div class="firma"><div>Firma del deudor · OTP verificado</div><div>Platam Pay · Representante</div></div>'
+  if (T[3] === false) extra.innerHTML = '<button class="btn" disabled>Firmar documento</button>'
+  document.title = T[0] + ' · Demo'
+</script>
+</body>
+</html>

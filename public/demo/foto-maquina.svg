@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Lato, Arial, sans-serif">
+  <defs>
+    <linearGradient id="pared" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2e8f0"/><stop offset="1" stop-color="#cbd5e1"/></linearGradient>
+    <linearGradient id="acero" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#94A3B8"/><stop offset="0.5" stop-color="#e2e8f0"/><stop offset="1" stop-color="#94A3B8"/></linearGradient>
+  </defs>
+  <rect width="800" height="420" fill="url(#pared)"/>
+  <rect y="420" width="800" height="180" fill="#9ca3af"/>
+  <g stroke="#8b929c" stroke-width="2">
+    <line x1="0" y1="480" x2="800" y2="480"/><line x1="0" y1="550" x2="800" y2="550"/>
+    <line x1="160" y1="420" x2="120" y2="600"/><line x1="400" y1="420" x2="400" y2="600"/><line x1="640" y1="420" x2="680" y2="600"/>
+  </g>
+  <ellipse cx="400" cy="500" rx="220" ry="24" fill="#000" opacity="0.18"/>
+  <rect x="210" y="110" width="380" height="380" rx="14" fill="url(#acero)" stroke="#64748B" stroke-width="3"/>
+  <rect x="245" y="150" width="230" height="230" rx="10" fill="#1E293B" stroke="#475569" stroke-width="4"/>
+  <rect x="262" y="168" width="196" height="196" rx="6" fill="#334155"/>
+  <g stroke="#475569" stroke-width="4"><line x1="275" y1="215" x2="445" y2="215"/><line x1="275" y1="265" x2="445" y2="265"/><line x1="275" y1="315" x2="445" y2="315"/></g>
+  <rect x="270" y="225" width="70" height="30" rx="4" fill="#d97706" opacity="0.8"/><rect x="355" y="275" width="80" height="30" rx="4" fill="#d97706" opacity="0.8"/>
+  <rect x="495" y="150" width="72" height="140" rx="6" fill="#0F172A"/>
+  <rect x="505" y="162" width="52" height="26" rx="3" fill="#22C55E" opacity="0.85"/>
+  <text x="531" y="181" text-anchor="middle" font-size="14" font-weight="700" fill="#052e16">180°</text>
+  <circle cx="531" cy="220" r="13" fill="#475569" stroke="#94A3B8" stroke-width="2"/>
+  <circle cx="531" cy="260" r="13" fill="#475569" stroke="#94A3B8" stroke-width="2"/>
+  <rect x="500" y="320" width="62" height="38" rx="3" fill="#f8fafc" stroke="#94A3B8"/>
+  <text x="531" y="336" text-anchor="middle" font-size="8" fill="#334155">MODELO / SERIE</text>
+  <text x="531" y="350" text-anchor="middle" font-size="8" font-weight="700" fill="#334155">SN·DEMO</text>
+  <rect x="235" y="400" width="330" height="18" rx="4" fill="#64748B"/>
+  <rect x="230" y="490" width="30" height="16" fill="#334155"/><rect x="540" y="490" width="30" height="16" fill="#334155"/>
+  <rect x="20" y="20" width="250" height="34" rx="6" fill="#000" opacity="0.55"/>
+  <text x="34" y="43" font-size="15" fill="#fff">📷 Foto de entrega · equipo instalado</text>
+  <g transform="rotate(-12 660 90)" opacity="0.8">
+    <rect x="590" y="62" width="140" height="52" rx="6" fill="none" stroke="#DC2626" stroke-width="3"/>
+    <text x="660" y="96" text-anchor="middle" font-size="20" font-weight="900" fill="#DC2626">DEMO</text>
+  </g>
+</svg>
