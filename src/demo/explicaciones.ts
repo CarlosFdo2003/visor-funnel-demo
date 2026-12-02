@@ -32,7 +32,8 @@ export const EXPLICACION_ETAPA: Record<number, Explicacion> = {
     mitiga:
       'Moving forward without a signed contract. Without a contract, there is no enforceable obligation.',
     como: [
-      'The application only advances once the signed-contract URL exists.',
+      'No one drafts the contract by hand: Make builds it from the application data through the ZapSign API and emails it to the client for e-signature.',
+      'When the client signs, the signed document syncs back here automatically and the application advances.',
       'The WhatsApp button drafts a message for the sales rep with the signing link, ready to forward to the client.',
     ],
   },
@@ -40,7 +41,10 @@ export const EXPLICACION_ETAPA: Record<number, Explicacion> = {
     titulo: 'Stage 3 · Certificate',
     mitiga:
       'Activating loans without a complete supporting certificate, which is a documentation and compliance risk.',
-    como: ['If a loan is activated without its certificate, it shows up in Risks as "Missing certificate".'],
+    como: [
+      'Generated and sent for signature automatically, the same way as the contract (ZapSign API + Make). The signed certificate syncs back here.',
+      'If a loan is activated without its certificate, it shows up in Risks as "Missing certificate".',
+    ],
   },
   4: {
     titulo: 'Stage 4 · Asset data',
@@ -48,7 +52,8 @@ export const EXPLICACION_ETAPA: Record<number, Explicacion> = {
       'Collateral registered over a poorly identified asset. Without type, model, serial number and value, the lien cannot be registered or enforced.',
     como: [
       'Only applies to loans backed by collateral. The application does not advance until all 4 fields are filled.',
-      'Editing is inline: fill in the fields and the application moves on to stage 5 by itself.',
+      'Two ways to fill it in: inline right here, or through a form the sales rep receives by email. Whatever they submit lands here automatically.',
+      'As soon as all 4 fields are complete, the application moves on to stage 5 by itself.',
       'A loan that already has a LOAN ID but is missing asset data stays blocked here instead of moving to Disbursement.',
     ],
   },
@@ -138,9 +143,9 @@ export const EXPLICACION_DETALLE: Explicacion = {
 // Short copy for the guided tour of the Funnel tabs.
 export const TOUR_ETAPA: Record<number, { quien: string; que: string }> = {
   1: { quien: 'Credit risk', que: 'Credit risk reviews each new application and approves or rejects it.' },
-  2: { quien: 'Client / Partner', que: 'The client e-signs the financing contract. You can nudge the sales rep via WhatsApp.' },
-  3: { quien: 'Back office', que: 'Back office completes the supporting certificate for the loan.' },
-  4: { quien: 'Operations', que: 'Operations records the model, serial number and value of the financed productive asset (machinery, equipment…).' },
+  2: { quien: 'Client / Partner', que: 'The contract is generated and emailed for e-signature automatically (ZapSign + Make). Once signed, it syncs back here.' },
+  3: { quien: 'Back office', que: 'The supporting certificate is generated and sent for signature automatically, just like the contract.' },
+  4: { quien: 'Operations', que: 'Model, serial number and value of the financed asset. Filled in here, or by the sales rep through an emailed form that syncs automatically.' },
   5: { quien: 'Operations', que: 'The client signs the collateral agreement over the asset.' },
   6: { quien: 'Activations', que: 'Delivery evidence is checked, and then the loan is activated.' },
   7: { quien: 'Treasury', que: 'Treasury pays the partner that sold the asset.' },

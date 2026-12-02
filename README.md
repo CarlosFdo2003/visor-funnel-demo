@@ -40,6 +40,11 @@ Google Sheets (operational source) ⇄ sync (Apps Script cron + FastAPI) ⇄ Sup
                        Synchronous writes to Supabase + Sheet · Make webhooks
 ```
 
+**Automations around the funnel** (in production):
+- **Contracts and certificates**: Make generates them from the application data through the ZapSign API and emails them to the client for e-signature. Signed documents sync back to the dashboard automatically.
+- **Asset data** (type, model, serial number, value): filled in inline on the dashboard, or by the sales rep through a form they receive by email. Submissions land in the dashboard automatically.
+- **Activation**: the "Activate" button fires a Make webhook that creates the loan and notifies Treasury.
+
 **In this demo**, the backend is replaced by [`src/demo/`](src/demo):
 - [`seed.ts`](src/demo/seed.ts) generates the fictional data from a fixed seed. Dates are relative to today, so delinquency and overdue disbursements always look current.
 - [`engine.ts`](src/demo/engine.ts) reimplements the SQL views and write services, rule by rule.

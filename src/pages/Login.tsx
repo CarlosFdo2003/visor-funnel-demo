@@ -7,7 +7,8 @@ import { isAuthenticated } from '../lib/auth'
 const PUNTOS = [
   'Every application has one active stage, computed from the data, with a clear owner',
   '7 risk rules that catch skipped steps, sorted by severity',
-  'Two-way sync with Google Sheets, plus Make webhooks for activation',
+  'Contracts and certificates generated and sent for e-signature automatically (ZapSign API + Make), synced back here once signed',
+  'Asset data captured inline or through an emailed form to the sales rep, with two-way Google Sheets sync',
 ]
 
 // Intro screen. In production this is a two-password login; in the demo it is a
