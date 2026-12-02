@@ -43,13 +43,13 @@ export const EXPLICACION_ETAPA: Record<number, Explicacion> = {
     como: ['If a loan is activated without its certificate, it shows up in Risks as "Missing certificate".'],
   },
   4: {
-    titulo: 'Stage 4 · Machine data',
+    titulo: 'Stage 4 · Asset data',
     mitiga:
       'Collateral registered over a poorly identified asset. Without type, model, serial number and value, the lien cannot be registered or enforced.',
     como: [
       'Only applies to loans backed by collateral. The application does not advance until all 4 fields are filled.',
       'Editing is inline: fill in the fields and the application moves on to stage 5 by itself.',
-      'A loan that already has a LOAN ID but is missing machine data stays blocked here instead of moving to Disbursement.',
+      'A loan that already has a LOAN ID but is missing asset data stays blocked here instead of moving to Disbursement.',
     ],
   },
   5: {
@@ -64,10 +64,10 @@ export const EXPLICACION_ETAPA: Record<number, Explicacion> = {
   6: {
     titulo: 'Stage 6 · Activation & delivery',
     mitiga:
-      'Activating a loan for a machine the client never received, whether because of a failed delivery or partner fraud.',
+      'Activating a loan for an asset the client never received, whether because of a failed delivery or partner fraud.',
     como: [
-      'Evidence checklist: delivery certificate, photos of the machine and the storefront, and client confirmation via WhatsApp.',
-      'If the client replies "I have not received the machine", the row turns red and the highest-severity risk fires.',
+      'Evidence checklist: delivery certificate, photos of the asset and the storefront, and client confirmation via WhatsApp.',
+      'If the client replies "I have not received the asset", the row turns red and the highest-severity risk fires.',
       '"Activate" creates the loan through a Make webhook, and the application moves on to Disbursement.',
     ],
   },
@@ -104,11 +104,11 @@ export const EXPLICACION_RIESGOS: Explicacion = {
 
 export const DESCRIPCION_TIPO_RIESGO: Record<string, string> = {
   cliente_niega_recepcion:
-    'The partner reported the delivery, but the client says they never received the machine. Needs human review before activating.',
+    'The partner reported the delivery, but the client says they never received the asset. Needs human review before activating.',
   desembolsado_sin_gm_firmada:
     'The money already went out and the collateral agreement was never signed. The loan has no enforceable collateral.',
   activado_sin_gm_firmada: 'Activated with the collateral still unsigned. Disbursement must be held until it is signed.',
-  activado_sin_data_maquina: 'Activated without properly identifying the machine, so the lien cannot be registered.',
+  activado_sin_data_maquina: 'Activated without properly identifying the asset, so the lien cannot be registered.',
   activado_sin_certificado: 'Activated without a complete supporting certificate.',
   desembolso_vencido_pendiente: 'The date promised to the partner has passed and the disbursement is still pending.',
   loan_sin_registro_desembolso:
@@ -131,7 +131,7 @@ export const EXPLICACION_DETALLE: Explicacion = {
     'Audits and disputes that force you to rebuild a loan’s history by jumping between 5 tabs of a spreadsheet.',
   como: [
     'A timeline with all 8 stages. Amber nodes mark stages that were skipped.',
-    'Contract, collateral, machine, delivery evidence, disbursement and payments, all in one view.',
+    'Contract, collateral, asset, delivery evidence, disbursement and payments, all in one view.',
   ],
 }
 
@@ -140,9 +140,9 @@ export const TOUR_ETAPA: Record<number, { quien: string; que: string }> = {
   1: { quien: 'Credit risk', que: 'Credit risk reviews each new application and approves or rejects it.' },
   2: { quien: 'Client / Partner', que: 'The client e-signs the financing contract. You can nudge the sales rep via WhatsApp.' },
   3: { quien: 'Back office', que: 'Back office completes the supporting certificate for the loan.' },
-  4: { quien: 'Operations', que: 'Operations records the model, serial number and value of the financed machine.' },
-  5: { quien: 'Operations', que: 'The client signs the collateral agreement over the machine.' },
+  4: { quien: 'Operations', que: 'Operations records the model, serial number and value of the financed productive asset (machinery, equipment…).' },
+  5: { quien: 'Operations', que: 'The client signs the collateral agreement over the asset.' },
   6: { quien: 'Activations', que: 'Delivery evidence is checked, and then the loan is activated.' },
-  7: { quien: 'Treasury', que: 'Treasury pays the partner that sold the machine.' },
+  7: { quien: 'Treasury', que: 'Treasury pays the partner that sold the asset.' },
   8: { quien: 'Collections', que: 'The client pays monthly installments. Overdue loans show up here.' },
 }

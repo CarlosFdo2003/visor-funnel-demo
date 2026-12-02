@@ -41,11 +41,11 @@ export function Login() {
           Live demo · fictional data
         </span>
         <h1 className="mt-5 text-4xl font-bold leading-tight text-white md:text-5xl">
-          Operations funnel for machinery loans
+          Operations funnel for productive-asset financing
         </h1>
         <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-dark-300">
-          An internal tool I built for Platam Pay, a Colombian fintech that finances equipment for small
-          businesses. It follows every loan through 8 stages, from approval to collections, and flags the
+          An internal tool I built for Platam Pay Cuotas, one of Platam’s products: installment financing
+          that lets small businesses acquire productive assets, like machinery and equipment. It follows every loan through 8 stages, from approval to collections, and flags the
           moment someone skips a step that protects the money.
         </p>
 

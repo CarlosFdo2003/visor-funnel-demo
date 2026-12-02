@@ -46,7 +46,7 @@
     'comprobante':     ['Partner transfer receipt', 'Transfer completed', 'ok', null],
   }[tipo] || ['Document', 'Demo', 'ok', null]
   document.getElementById('titulo').textContent = T[0]
-  document.getElementById('sub').textContent = 'Application #' + id + ' · Platam Pay'
+  document.getElementById('sub').textContent = 'Application #' + id + ' · Platam Pay Cuotas'
   const e = document.getElementById('estado'); e.textContent = T[1]; e.className = 'estado ' + T[2]
   const extra = document.getElementById('extra')
   if (T[3] === true) extra.innerHTML = '<div class="firma"><div>Borrower signature · OTP verified</div><div>Platam Pay · Authorized signatory</div></div>'

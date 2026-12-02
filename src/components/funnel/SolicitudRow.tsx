@@ -17,7 +17,7 @@ export function SolicitudRow({ etapa, item }: { etapa: number; item: FunnelItem 
   // Addendum "Flujo de Acta de Entrega": el cliente respondió que NO recibió
   // la máquina pese a que el partner marcó la entrega -- misma contradicción
   // que dispara el riesgo `cliente_niega_recepcion`, se resalta la fila igual.
-  const clienteNiegaRecepcion = item.campos_etapa.confirmacion_cliente === 'I have not received the machine'
+  const clienteNiegaRecepcion = item.campos_etapa.confirmacion_cliente === 'I have not received the asset'
 
   function handlePatchCampo(field: string, value: unknown) {
     patchSolicitud.mutate({ idSolicitud: item.id_solicitud, field, value, etapa })

@@ -49,7 +49,7 @@ export const ETAPA_ETIQUETAS: Record<number, string> = {
   1: 'Approval',
   2: 'Contract signing',
   3: 'Certificate',
-  4: 'Machine data',
+  4: 'Asset data',
   5: 'Collateral signing',
   6: 'Activation',
   7: 'Disbursement',
@@ -259,7 +259,7 @@ export function calcularRiesgos() {
       add('activado_sin_gm_firmada', 'Activated without signed collateral', 'Stage 5 skipped', 'Operations', s.updated_at)
     // R2
     if (s.loan_id && s.tiene_gm && maquinaIncompleta(s) && !legacy)
-      add('activado_sin_data_maquina', 'Activated without complete machine data', 'Stage 4 skipped', 'Operations', s.updated_at)
+      add('activado_sin_data_maquina', 'Activated without complete asset data', 'Stage 4 skipped', 'Operations', s.updated_at)
     // R3
     if (s.loan_id && s.tiene_gm === false && s.estado_certificado !== 'Completed')
       add('activado_sin_certificado', 'Activated without a completed certificate', 'Stage 3 skipped', 'Back office', s.updated_at)
@@ -279,8 +279,8 @@ export function calcularRiesgos() {
     if (s.tiene_gm && s.gm_firmada_url == null && d?.estado_desembolso === 'Disbursed' && !legacy)
       add('desembolsado_sin_gm_firmada', 'Disbursed without signed collateral — money out with no enforceable collateral', 'Stage 5 skipped + already disbursed', 'Operations', d.updated_at)
     // R7
-    if (s.confirmacion_cliente === 'I have not received the machine')
-      add('cliente_niega_recepcion', 'The client replied they have not received the machine', 'Stage 6 — client does not confirm delivery', 'Activations', s.updated_at)
+    if (s.confirmacion_cliente === 'I have not received the asset')
+      add('cliente_niega_recepcion', 'The client replied they have not received the asset', 'Stage 6 — client does not confirm delivery', 'Activations', s.updated_at)
   }
   return out
 }

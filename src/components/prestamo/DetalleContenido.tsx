@@ -158,7 +158,7 @@ export function DetalleContenido({ data }: { data: PrestamoDetalle }) {
 
         {loanId && (
           <div className="rounded-xl border border-dark-100 bg-white p-4">
-            <h3 className="mb-3 text-sm font-semibold text-dark-950">Machine delivery</h3>
+            <h3 className="mb-3 text-sm font-semibold text-dark-950">Asset delivery</h3>
             <div className="text-sm">
               <ChecklistEntrega
                 actaUrl={s.acta_entrega_url as string | null}

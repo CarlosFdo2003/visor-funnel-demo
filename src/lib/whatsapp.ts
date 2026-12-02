@@ -6,7 +6,7 @@ const ETAPA_PENDIENTE: Record<number, string> = {
   1: 'the approval of their application',
   2: 'signing the contract',
   3: 'the certificate',
-  4: 'the machine details',
+  4: 'the asset details',
   5: 'signing the collateral agreement',
   6: 'activation',
   7: 'the disbursement',

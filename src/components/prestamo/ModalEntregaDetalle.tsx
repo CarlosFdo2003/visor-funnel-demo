@@ -81,7 +81,7 @@ export function ModalEntregaDetalle({
           </div>
 
           <div>
-            <h4 className="mb-1.5 text-xs font-semibold uppercase text-dark-400">Machine data</h4>
+            <h4 className="mb-1.5 text-xs font-semibold uppercase text-dark-400">Asset data</h4>
             <dl className="space-y-1.5">
               <div className="flex justify-between gap-2">
                 <dt className="text-dark-400">Asset type</dt>

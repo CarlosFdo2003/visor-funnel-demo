@@ -69,13 +69,13 @@ export function ChecklistEntrega({
 }: ChecklistEntregaProps) {
   const [imagenAbierta, setImagenAbierta] = useState<ImagenAbierta | null>(null)
   const confirmoOk = confirmacionCliente === 'I confirm I received it'
-  const negoRecepcion = confirmacionCliente === 'I have not received the machine'
+  const negoRecepcion = confirmacionCliente === 'I have not received the asset'
 
   return (
     <>
       <div className={clsx('flex flex-wrap gap-1.5', className)}>
         <ChipItem label="Delivery certificate" url={actaUrl} onAbrir={setImagenAbierta} />
-        <ChipItem label="Machine photos" url={fotoMaquinaUrl} onAbrir={setImagenAbierta} />
+        <ChipItem label="Asset photos" url={fotoMaquinaUrl} onAbrir={setImagenAbierta} />
         <ChipItem label="Storefront photos" url={fotoLocalUrl} onAbrir={setImagenAbierta} />
         <span
           className={clsx(

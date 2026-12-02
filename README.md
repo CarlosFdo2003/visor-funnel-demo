@@ -2,9 +2,9 @@
 
 **Live:** https://visor-funnel-demo.vercel.app
 
-A public demo, **with fictional data**, of an internal tool I built for **Platam Pay**, a Colombian fintech that finances machinery for small businesses (bakeries, garment workshops, restaurants…) in monthly installments.
+A public demo, **with fictional data**, of an internal tool I built for **Platam Pay Cuotas**, one of the products of [Platam](https://platam.co), a Colombian fintech. Platam Pay Cuotas lets small businesses (bakeries, garment workshops, restaurants…) acquire **productive assets**, such as machinery and equipment, and pay for them in monthly installments.
 
-The app follows every loan application through 8 stages, from credit approval to collections, and **automatically flags when someone skips a step that protects the money**. Examples: disbursing without a signed collateral agreement, or activating a loan for a machine the client says they never received.
+The app follows every loan application through 8 stages, from credit approval to collections, and **automatically flags when someone skips a step that protects the money**. Examples: disbursing without a signed collateral agreement, or activating a loan for an asset the client says they never received.
 
 Every view has a **"What this prevents"** card that explains the business reason behind it, and the Funnel has a guided tour on first visit.
 
@@ -21,7 +21,7 @@ Every view has a **"What this prevents"** card that explains the business reason
 **Actions actually work**:
 - Activating an application creates the loan and moves it to Disbursement.
 - Marking it disbursed moves it to Collections.
-- Completing the machine data advances the application to the next stage.
+- Completing the asset data advances the application to the next stage.
 - Risks appear and disappear as the state of each application changes.
 
 Everything is stored in your browser's `localStorage`. "Reset demo" restores the original data.
@@ -58,4 +58,4 @@ npm run dev
 
 ---
 
-All names, ID numbers, phone numbers, amounts and documents are fictional. The Platam Pay brand is used for portfolio purposes.
+All names, ID numbers, phone numbers, amounts and documents are fictional. The Platam brand is used for portfolio purposes.

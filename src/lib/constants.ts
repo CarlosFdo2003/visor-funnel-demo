@@ -4,7 +4,7 @@ export const ETAPA_ETIQUETAS: Record<number, string> = {
   1: 'Approval',
   2: 'Contract signing',
   3: 'Certificate',
-  4: 'Machine data',
+  4: 'Asset data',
   5: 'Collateral signing',
   6: 'Activation',
   7: 'Disbursement',
@@ -26,7 +26,7 @@ export const ESTADO_DESEMBOLSO_OPCIONES = ['Pending', 'Disbursed']
 
 export const TIPO_RIESGO_ETIQUETAS: Record<string, string> = {
   activado_sin_gm_firmada: 'Collateral not signed',
-  activado_sin_data_maquina: 'Missing machine data',
+  activado_sin_data_maquina: 'Missing asset data',
   activado_sin_certificado: 'Missing certificate',
   desembolso_vencido_pendiente: 'Overdue disbursement',
   loan_sin_registro_desembolso: 'Missing disbursement record',

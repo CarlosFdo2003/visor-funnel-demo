@@ -4,7 +4,7 @@
 import type { DemoDb, DesembolsoRow, PagoRow, PartnerRow, PrestamoRow, SolicitudRow } from './types'
 import { addDays, diffDays, iso, ts } from './fechas'
 
-export const DB_VERSION = 4
+export const DB_VERSION = 5
 
 // ---------- PRNG con semilla (mulberry32) ----------
 function crearRng(seed: number) {
@@ -329,7 +329,7 @@ export function generarDb(hoy: Date): DemoDb {
       s.foto_local_url = '/demo/foto-local.svg'
       if (entrega === 'completa') s.confirmacion_cliente = 'I confirm I received it'
       if (entrega === 'niega') {
-        s.confirmacion_cliente = 'I have not received the machine'
+        s.confirmacion_cliente = 'I have not received the asset'
         s.foto_local_url = null
       }
       if (entrega === 'sin_confirmacion') s.foto_local_url = rng.next() < 0.5 ? null : s.foto_local_url
