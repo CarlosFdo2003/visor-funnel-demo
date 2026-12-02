@@ -71,7 +71,7 @@ export function Login() {
         </button>
 
         <p className="mt-10 text-xs text-dark-500">
-          Production stack: React + TypeScript · FastAPI · Supabase (Postgres) · Google Sheets API · Make · Vercel.
+          Production stack: React + TypeScript · FastAPI · Supabase (Postgres) · Google Sheets API · Make · ZapSign API · Vercel.
           <br />
           In this demo the backend runs simulated in your browser, using the same business rules.
         </p>
