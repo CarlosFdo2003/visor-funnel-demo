@@ -54,8 +54,8 @@ export function PanelRiesgo({ clave, explicacion }: { clave: string; explicacion
         />
       </button>
       {!colapsado && (
-        <div className="grid gap-4 border-t border-primary-100 px-4 py-3 md:grid-cols-[1.1fr_1fr]">
-          <p className="text-sm leading-relaxed text-dark-700">{explicacion.mitiga}</p>
+        <div className="-mt-1.5 grid gap-4 px-4 pb-3.5 md:grid-cols-[1.1fr_1fr] md:pl-[3.75rem]">
+          <p className="text-sm font-medium leading-relaxed text-error-600">{explicacion.mitiga}</p>
           <ul className="space-y-1.5 text-sm text-dark-600">
             {explicacion.como.map((linea) => (
               <li key={linea} className="flex gap-2">
