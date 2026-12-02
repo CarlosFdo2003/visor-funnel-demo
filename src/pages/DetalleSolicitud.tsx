@@ -15,8 +15,8 @@ export function DetalleSolicitud() {
     enabled: !!idSolicitud,
   })
 
-  if (isLoading) return <LoadingSpinner label="Cargando solicitud..." />
-  if (error || !data) return <p className="text-error-600">No se pudo cargar la solicitud.</p>
+  if (isLoading) return <LoadingSpinner label="Loading application..." />
+  if (error || !data) return <p className="text-error-600">Could not load the application.</p>
 
   return (
     <div className="space-y-4">

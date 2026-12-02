@@ -34,7 +34,7 @@ export function AccionesEtapa({
             href={campos.url_firma_contrato as string}
             target="_blank"
             rel="noreferrer"
-            title="Ver link de firma de contrato"
+            title="Open contract signing link"
             className="text-tertiary-600 hover:text-tertiary-700"
           >
             <ExternalLink className="h-4 w-4" />
@@ -45,7 +45,7 @@ export function AccionesEtapa({
             href={campos.enlace_gm as string}
             target="_blank"
             rel="noreferrer"
-            title="Ver link de firma de GM"
+            title="Open collateral signing link"
             className="text-tertiary-600 hover:text-tertiary-700"
           >
             <ExternalLink className="h-4 w-4" />
@@ -53,7 +53,7 @@ export function AccionesEtapa({
         )}
         {acciones.includes('activar') && (
           <Button variant="outline" className="px-2 py-1 text-xs" onClick={onActivar}>
-            Activar
+            Activate
           </Button>
         )}
         {acciones.includes('reenviar_mensajes') && (
@@ -70,12 +70,12 @@ export function AccionesEtapa({
               }
             }}
           >
-            {reenviando ? 'Enviando...' : 'Reenviar mensajes'}
+            {reenviando ? 'Sending...' : 'Resend messages'}
           </Button>
         )}
         {acciones.includes('marcar_desembolsado') && (
           <Button variant="outline" className="px-2 py-1 text-xs" onClick={onMarcarDesembolsado}>
-            Marcar desembolsado
+            Mark disbursed
           </Button>
         )}
         {acciones.includes('ver_detalle') && item.loan_id && (
@@ -84,12 +84,12 @@ export function AccionesEtapa({
             className="px-2 py-1 text-xs"
             onClick={() => navigate(`/prestamo/${item.loan_id}`)}
           >
-            Ver detalle
+            View details
           </Button>
         )}
         {acciones.includes('marcar_desistio') && (
           <button
-            title="Marcar como desistido"
+            title="Mark as withdrawn"
             onClick={() => setConfirmando(true)}
             className="text-dark-300 hover:text-error-600"
           >
@@ -100,17 +100,17 @@ export function AccionesEtapa({
 
       <Modal
         open={confirmando}
-        title="¿Marcar como desistido?"
+        title="Mark as withdrawn?"
         danger
-        confirmLabel="Sí, marcar"
+        confirmLabel="Yes, mark it"
         onCancel={() => setConfirmando(false)}
         onConfirm={() => {
           setConfirmando(false)
           onMarcarDesistio()
         }}
       >
-        {item.nombre_razon_social} saldrá del funnel activo. Esta acción se puede revertir
-        editando el campo manualmente.
+        {item.nombre_razon_social} will leave the active funnel. This can be undone by editing
+        the field manually.
       </Modal>
     </td>
   )

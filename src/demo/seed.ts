@@ -4,7 +4,7 @@
 import type { DemoDb, DesembolsoRow, PagoRow, PartnerRow, PrestamoRow, SolicitudRow } from './types'
 import { addDays, diffDays, iso, ts } from './fechas'
 
-export const DB_VERSION = 3
+export const DB_VERSION = 4
 
 // ---------- PRNG con semilla (mulberry32) ----------
 function crearRng(seed: number) {
@@ -33,32 +33,32 @@ interface Maquina {
 
 const MAQUINAS: Record<Sector, Maquina[]> = {
   panaderia: [
-    { tipo: 'Horno rotativo a gas', ref: 'HR-36G', min: 18_000_000, max: 42_000_000 },
-    { tipo: 'Amasadora espiral', ref: 'AE-25', min: 6_000_000, max: 12_000_000 },
-    { tipo: 'Laminadora de masa', ref: 'LM-500', min: 9_000_000, max: 16_000_000 },
+    { tipo: 'Gas rotary rack oven', ref: 'HR-36G', min: 18_000_000, max: 42_000_000 },
+    { tipo: 'Spiral dough mixer', ref: 'AE-25', min: 6_000_000, max: 12_000_000 },
+    { tipo: 'Dough sheeter', ref: 'LM-500', min: 9_000_000, max: 16_000_000 },
   ],
   confeccion: [
-    { tipo: 'Máquina plana industrial', ref: 'PL-8700', min: 2_600_000, max: 4_500_000 },
-    { tipo: 'Fileteadora 5 hilos', ref: 'FL-747', min: 3_500_000, max: 6_000_000 },
-    { tipo: 'Bordadora 6 cabezas', ref: 'BD-1506', min: 35_000_000, max: 58_000_000 },
+    { tipo: 'Industrial lockstitch machine', ref: 'PL-8700', min: 2_600_000, max: 4_500_000 },
+    { tipo: '5-thread overlock machine', ref: 'FL-747', min: 3_500_000, max: 6_000_000 },
+    { tipo: '6-head embroidery machine', ref: 'BD-1506', min: 35_000_000, max: 58_000_000 },
   ],
   refrigeracion: [
-    { tipo: 'Congelador horizontal', ref: 'CH-500L', min: 3_500_000, max: 6_000_000 },
-    { tipo: 'Nevera exhibidora 2 puertas', ref: 'NE-2P', min: 6_500_000, max: 11_000_000 },
-    { tipo: 'Máquina de helado suave', ref: 'HS-3S', min: 18_000_000, max: 30_000_000 },
+    { tipo: 'Chest freezer', ref: 'CH-500L', min: 3_500_000, max: 6_000_000 },
+    { tipo: '2-door display fridge', ref: 'NE-2P', min: 6_500_000, max: 11_000_000 },
+    { tipo: 'Soft-serve ice cream machine', ref: 'HS-3S', min: 18_000_000, max: 30_000_000 },
   ],
   restaurante: [
-    { tipo: 'Freidora industrial doble', ref: 'FR-2C', min: 4_000_000, max: 7_000_000 },
-    { tipo: 'Estufa industrial 6 puestos', ref: 'EI-6Q', min: 5_000_000, max: 9_000_000 },
-    { tipo: 'Horno combinado', ref: 'HC-10', min: 25_000_000, max: 45_000_000 },
+    { tipo: 'Double industrial fryer', ref: 'FR-2C', min: 4_000_000, max: 7_000_000 },
+    { tipo: '6-burner industrial range', ref: 'EI-6Q', min: 5_000_000, max: 9_000_000 },
+    { tipo: 'Combi oven', ref: 'HC-10', min: 25_000_000, max: 45_000_000 },
   ],
   cafeteria: [
-    { tipo: 'Cafetera espresso 2 grupos', ref: 'CE-2G', min: 12_000_000, max: 22_000_000 },
-    { tipo: 'Molino de café', ref: 'MC-64', min: 3_000_000, max: 6_000_000 },
+    { tipo: '2-group espresso machine', ref: 'CE-2G', min: 12_000_000, max: 22_000_000 },
+    { tipo: 'Coffee grinder', ref: 'MC-64', min: 3_000_000, max: 6_000_000 },
   ],
   lavanderia: [
-    { tipo: 'Lavadora industrial 25 kg', ref: 'LI-25', min: 20_000_000, max: 38_000_000 },
-    { tipo: 'Secadora industrial 30 kg', ref: 'SI-30', min: 16_000_000, max: 28_000_000 },
+    { tipo: '25 kg industrial washer', ref: 'LI-25', min: 20_000_000, max: 38_000_000 },
+    { tipo: '30 kg industrial dryer', ref: 'SI-30', min: 16_000_000, max: 28_000_000 },
   ],
 }
 
@@ -81,25 +81,25 @@ interface PartnerDef extends PartnerRow {
 }
 
 const PARTNERS: PartnerDef[] = [
-  { partner_id: 1, razon_social: 'Hornos y Equipos Andina S.A.S.', alias: 'Andina', comentarios: 'Partner ancla · convenio desde 2025', sector: 'panaderia', vendedores: [['Julián Arbeláez', '3005550141'], ['Mónica Tobón', '3005550142']] },
+  { partner_id: 1, razon_social: 'Hornos y Equipos Andina S.A.S.', alias: 'Andina', comentarios: 'Anchor partner · agreement since 2025', sector: 'panaderia', vendedores: [['Julián Arbeláez', '3005550141'], ['Mónica Tobón', '3005550142']] },
   { partner_id: 2, razon_social: 'Textiles & Máquinas JM S.A.S.', alias: 'JM Textil', comentarios: null, sector: 'confeccion', vendedores: [['Felipe Navarro', '3005550151'], ['Karen Lozano', '3005550152']] },
-  { partner_id: 3, razon_social: 'FríoValle Refrigeración S.A.S.', alias: 'FríoValle', comentarios: 'Descuento partner 3%', sector: 'refrigeracion', vendedores: [['Sebastián Uribe', '3005550161'], ['Lina Cifuentes', '3005550162']] },
+  { partner_id: 3, razon_social: 'FríoValle Refrigeración S.A.S.', alias: 'FríoValle', comentarios: '3% partner discount', sector: 'refrigeracion', vendedores: [['Sebastián Uribe', '3005550161'], ['Lina Cifuentes', '3005550162']] },
   { partner_id: 4, razon_social: 'Gastro Equipos del Caribe Ltda.', alias: 'GastroCaribe', comentarios: null, sector: 'restaurante', vendedores: [['Ricardo Fontalvo', '3005550171'], ['Vanessa Pacheco', '3005550172']] },
-  { partner_id: 5, razon_social: 'Barista Pro Colombia S.A.S.', alias: 'Barista Pro', comentarios: 'Nuevo · onboarding Q3', sector: 'cafeteria', vendedores: [['Tomás Echeverri', '3005550181'], ['Ana María Velasco', '3005550182']] },
+  { partner_id: 5, razon_social: 'Barista Pro Colombia S.A.S.', alias: 'Barista Pro', comentarios: 'New · onboarded in Q3', sector: 'cafeteria', vendedores: [['Tomás Echeverri', '3005550181'], ['Ana María Velasco', '3005550182']] },
   { partner_id: 6, razon_social: 'LavaTec Industrial S.A.S.', alias: 'LavaTec', comentarios: null, sector: 'lavanderia', vendedores: [['Gustavo Rendón', '3005550191'], ['Diana Mora', '3005550192']] },
-  { partner_id: 7, razon_social: 'Hornos y Equipos Andina — Sede Medellín', alias: 'Andina', comentarios: 'Misma marca, otra razón social', sector: 'panaderia', vendedores: [['Esteban Mesa', '3005550143'], ['Paula Villegas', '3005550144']] },
+  { partner_id: 7, razon_social: 'Hornos y Equipos Andina — Medellín branch', alias: 'Andina', comentarios: 'Same brand, different legal entity', sector: 'panaderia', vendedores: [['Esteban Mesa', '3005550143'], ['Paula Villegas', '3005550144']] },
 ]
 
 const MEDIOS_PAGO: [string, string][] = [
-  ['Transf. Bancolombia', 'Transferencia Bancolombia'],
-  ['Trans Bancolombia', 'Transferencia Bancolombia'],
+  ['Transf. Bancolombia', 'Bank transfer'],
+  ['Trans Bancolombia', 'Bank transfer'],
   ['PSE', 'PSE'],
   ['Nequi', 'Nequi'],
-  ['Corresponsal', 'Corresponsal bancario'],
+  ['Corresponsal', 'Banking agent'],
 ]
 
 // ---------- Plan de casos: qué historia cuenta cada solicitud ----------
-type Cobranza = 'AL DÍA' | 'VENCE HOY' | 'EN MORA' | 'PAGADO'
+type Cobranza = 'CURRENT' | 'DUE TODAY' | 'OVERDUE' | 'PAID'
 type Entrega = 'completa' | 'sin_confirmacion' | 'niega' | 'sin_marcar'
 
 interface Plan {
@@ -119,19 +119,19 @@ function rep(n: number, p: Plan): Plan[] {
 
 const PLANES: Plan[] = [
   // --- Legacy (ID <= 35): préstamos de antes de migrar al visor ---
-  ...rep(7, { stage: 8, legacy: true, cobranza: 'PAGADO' }),
-  ...rep(8, { stage: 8, legacy: true, cobranza: 'AL DÍA' }),
-  ...rep(3, { stage: 8, legacy: true, cobranza: 'EN MORA' }),
-  { stage: 8, legacy: true, cobranza: 'AL DÍA', gm: false, riesgo: 'R3' },
+  ...rep(7, { stage: 8, legacy: true, cobranza: 'PAID' }),
+  ...rep(8, { stage: 8, legacy: true, cobranza: 'CURRENT' }),
+  ...rep(3, { stage: 8, legacy: true, cobranza: 'OVERDUE' }),
+  { stage: 8, legacy: true, cobranza: 'CURRENT', gm: false, riesgo: 'R3' },
   { stage: 0, legacy: true, out: 'rechazado' },
   { stage: 0, legacy: true, out: 'rechazado' },
   { stage: 0, legacy: true, out: 'desistio' },
-  ...rep(2, { stage: 8, legacy: true, cobranza: 'AL DÍA' }),
+  ...rep(2, { stage: 8, legacy: true, cobranza: 'CURRENT' }),
   // --- Operación actual ---
-  ...rep(5, { stage: 8, cobranza: 'AL DÍA' }),
-  ...rep(2, { stage: 8, cobranza: 'VENCE HOY' }),
-  ...rep(2, { stage: 8, cobranza: 'EN MORA' }),
-  { stage: 8, cobranza: 'AL DÍA', gm: true, riesgo: 'R6' },
+  ...rep(5, { stage: 8, cobranza: 'CURRENT' }),
+  ...rep(2, { stage: 8, cobranza: 'DUE TODAY' }),
+  ...rep(2, { stage: 8, cobranza: 'OVERDUE' }),
+  { stage: 8, cobranza: 'CURRENT', gm: true, riesgo: 'R6' },
   ...rep(3, { stage: 7 }),
   { stage: 7, riesgo: 'R4' },
   { stage: 7, riesgo: 'R4' },
@@ -145,9 +145,9 @@ const PLANES: Plan[] = [
   { stage: 6, entrega: 'sin_marcar' },
   ...rep(3, { stage: 5, gm: true }),
   ...rep(3, { stage: 4, gm: true }),
-  { stage: 3, certEstado: 'Pendiente' },
-  { stage: 3, certEstado: 'En revisión' },
-  { stage: 3, certEstado: 'Pendiente' },
+  { stage: 3, certEstado: 'Pending' },
+  { stage: 3, certEstado: 'In review' },
+  { stage: 3, certEstado: 'Pending' },
   ...rep(4, { stage: 2 }),
   ...rep(5, { stage: 1 }),
   { stage: 0, out: 'rechazado' },
@@ -243,10 +243,10 @@ export function generarDb(hoy: Date): DemoDb {
       } else {
         meses = rng.int(1, 5)
       }
-      if (plan.cobranza === 'PAGADO') plazo = 6
+      if (plan.cobranza === 'PAID') plazo = 6
       else if (plazo <= meses + 1) plazo = rng.pick([12, 18, 24].filter((p) => p > meses! + 1))
-      if (plan.cobranza === 'EN MORA') meses = Math.max(meses, 2)
-      offset = plan.cobranza === 'VENCE HOY' ? 0 : rng.int(2, 25)
+      if (plan.cobranza === 'OVERDUE') meses = Math.max(meses, 2)
+      offset = plan.cobranza === 'DUE TODAY' ? 0 : rng.int(2, 25)
       desembolsoReal = addDays(hoy, -(30 * meses + offset))
       activacion = addDays(desembolsoReal, -rng.int(1, 3))
       fechaBase = addDays(activacion, -rng.int(9, 16))
@@ -283,7 +283,7 @@ export function generarDb(hoy: Date): DemoDb {
       apellidos: null,
       tipo_documento: tipoDoc,
       numero_documento: numDoc,
-      correo: `${nombre.split(' ')[0].toLowerCase().normalize('NFD').replace(/[^a-z]/g, '')}${rng.int(10, 99)}@correo-demo.co`,
+      correo: `${nombre.split(' ')[0].toLowerCase().normalize('NFD').replace(/[^a-z]/g, '')}${rng.int(10, 99)}@example.com`,
       celular: `30055${rng.int(10000, 99999)}`,
       nombre_negocio: negocio,
       ciudad: rng.pick(CIUDADES),
@@ -293,12 +293,12 @@ export function generarDb(hoy: Date): DemoDb {
       pct_cuota_inicial: pct,
       cuota_inicial: cuotaInicial,
       valor_cuota: valorCuota,
-      estado_aprobacion: plan.out === 'rechazado' ? 'Rechazado' : !aprobado ? 'Pendiente de autorización' : conLoan ? 'Aprobado - Activo' : nivel >= 3 ? 'Aprobado - Firmado' : 'Aprobado - En Firma',
-      estado_contrato: plan.out === 'rechazado' ? 'Rechazado por política de riesgo' : nivel >= 3 ? 'Firmado' : aprobado ? 'Enviado' : null,
+      estado_aprobacion: plan.out === 'rechazado' ? 'Rejected' : !aprobado ? 'Pending authorization' : conLoan ? 'Approved - Active' : nivel >= 3 ? 'Approved - Signed' : 'Approved - Signing',
+      estado_contrato: plan.out === 'rechazado' ? 'Rejected by risk policy' : nivel >= 3 ? 'Signed' : aprobado ? 'Sent' : null,
       url_firma_contrato: aprobado ? 'pendiente' : null,
       timestamp_firma: nivel >= 3 ? ts(firma, hora()) : null,
       url_contrato_firmado: nivel >= 3 ? 'pendiente' : null,
-      estado_certificado: nivel >= 4 ? 'Completado' : nivel === 3 ? plan.certEstado ?? 'Pendiente' : null,
+      estado_certificado: nivel >= 4 ? 'Completed' : nivel === 3 ? plan.certEstado ?? 'Pending' : null,
       tiene_gm: tieneGm,
       enlace_gm: tieneGm && nivel >= 3 ? 'pendiente' : null,
       gm_firmada_url: tieneGm && nivel >= 6 ? 'pendiente' : null,
@@ -307,7 +307,7 @@ export function generarDb(hoy: Date): DemoDb {
       maquina_referencia: nivel >= 5 ? `${maq.ref}-${rng.int(100, 999)}` : null,
       maquina_serie: nivel >= 5 ? `SN${rng.int(1_000_000, 9_999_999)}` : null,
       maquina_valor: nivel >= 5 ? valor : null,
-      activar: conLoan ? 'Activado' : nivel >= 6 ? 'Pendiente' : null,
+      activar: conLoan ? 'Activated' : nivel >= 6 ? 'Pending' : null,
       vendedor,
       contacto_vendedor: contacto,
       proceso_activo: plan.out !== 'desistio',
@@ -327,9 +327,9 @@ export function generarDb(hoy: Date): DemoDb {
       s.acta_entrega_url = '/demo/acta-entrega.svg'
       s.foto_maquina_url = '/demo/foto-maquina.svg'
       s.foto_local_url = '/demo/foto-local.svg'
-      if (entrega === 'completa') s.confirmacion_cliente = 'Confirmo que la recibí'
+      if (entrega === 'completa') s.confirmacion_cliente = 'I confirm I received it'
       if (entrega === 'niega') {
-        s.confirmacion_cliente = 'No he recibido máquina'
+        s.confirmacion_cliente = 'I have not received the machine'
         s.foto_local_url = null
       }
       if (entrega === 'sin_confirmacion') s.foto_local_url = rng.next() < 0.5 ? null : s.foto_local_url
@@ -352,7 +352,7 @@ export function generarDb(hoy: Date): DemoDb {
       s.maquina_serie = null
       s.maquina_valor = null
     }
-    if (plan.riesgo === 'R3') s.estado_certificado = 'Pendiente'
+    if (plan.riesgo === 'R3') s.estado_certificado = 'Pending'
 
     borradores.push({ plan, fechaBase, s, activacion, desembolsoReal, mesesTranscurridos: meses, offsetDias: offset, tasa })
   }
@@ -403,10 +403,10 @@ export function generarDb(hoy: Date): DemoDb {
       fecha_activacion: iso(A),
       capital_original: s.saldo_capital,
       plazo_cuotas: plazo,
-      modalidad: 'CUOTA',
+      modalidad: 'INSTALLMENT',
       tasa_ea: tasa,
       fecha_primer_pago: iso(addDays(A, 30)),
-      estado_cobranza: 'AL DÍA',
+      estado_cobranza: 'CURRENT',
       dias_mora: 0,
       saldo_capital_vigente: s.saldo_capital,
       saldo_mora: 0,
@@ -427,7 +427,7 @@ export function generarDb(hoy: Date): DemoDb {
       dias_retraso_desembolso: null,
       fecha_desembolso_aprox: iso(aprox),
       fecha_desembolso_real: null,
-      estado_desembolso: 'Pendiente',
+      estado_desembolso: 'Pending',
       tiene_gm_desembolso: s.tiene_gm,
       comprobante_url: null,
       updated_at: ts(A, '10:15'),
@@ -437,7 +437,7 @@ export function generarDb(hoy: Date): DemoDb {
       const D = b.desembolsoReal
       const n = b.mesesTranscurridos!
       const due = (k: number) => addDays(D, 30 * k)
-      desembolso.estado_desembolso = 'Desembolsado'
+      desembolso.estado_desembolso = 'Disbursed'
       desembolso.fecha_desembolso_real = iso(D)
       desembolso.dias_retraso_desembolso = Math.max(0, diffDays(D, aprox))
       desembolso.comprobante_url = `/demo/documento.html?tipo=comprobante&id=${id}`
@@ -447,9 +447,9 @@ export function generarDb(hoy: Date): DemoDb {
 
       const cob = b.plan.cobranza!
       let pagadas: number
-      if (cob === 'PAGADO') pagadas = plazo
-      else if (cob === 'VENCE HOY') pagadas = n - 1
-      else if (cob === 'EN MORA') pagadas = Math.max(0, n - rngPagos.int(1, Math.min(3, n)))
+      if (cob === 'PAID') pagadas = plazo
+      else if (cob === 'DUE TODAY') pagadas = n - 1
+      else if (cob === 'OVERDUE') pagadas = Math.max(0, n - rngPagos.int(1, Math.min(3, n)))
       else pagadas = n
 
       let saldoCap = s.saldo_capital
@@ -457,7 +457,7 @@ export function generarDb(hoy: Date): DemoDb {
         const interes = saldoCap * r
         const capital = Math.min(saldoCap, cuotaBase - interes)
         saldoCap -= capital
-        const tarde = cob === 'EN MORA' && rngPagos.next() < 0.4
+        const tarde = cob === 'OVERDUE' && rngPagos.next() < 0.4
         const fecha = addDays(due(k), tarde ? rngPagos.int(3, 12) : -rngPagos.int(0, 3))
         const mora = tarde ? redondear(cuotaBase * 0.0021 * diffDays(fecha, due(k))) : 0
         const [raw, norm] = rngPagos.pick(MEDIOS_PAGO)
@@ -466,7 +466,7 @@ export function generarDb(hoy: Date): DemoDb {
           loan_id: loanId,
           fecha_pago: iso(fecha),
           valor: redondear(capital + interes) + comision + iva + mora,
-          tipo_pago: 'PAGO_NORMAL',
+          tipo_pago: 'REGULAR_PAYMENT',
           abono_capital: redondear(capital),
           abono_interes_corriente: redondear(interes),
           abono_interes_mora: mora,
@@ -481,25 +481,25 @@ export function generarDb(hoy: Date): DemoDb {
       pagos.sort((x, y) => x.fecha_pago.localeCompare(y.fecha_pago))
 
       prestamo.saldo_capital_vigente = Math.max(0, redondear(saldoCap))
-      if (cob === 'PAGADO') {
-        prestamo.estado_cobranza = 'PAGADO'
+      if (cob === 'PAID') {
+        prestamo.estado_cobranza = 'PAID'
         prestamo.saldo_capital_vigente = 0
         prestamo.proxima_fecha_pago = null
         prestamo.proximo_pago_valor = null
-      } else if (cob === 'EN MORA') {
+      } else if (cob === 'OVERDUE') {
         const primeraImpaga = due(pagadas + 1)
         const dias = diffDays(hoy, primeraImpaga)
         const vencidas = n - pagadas
-        prestamo.estado_cobranza = 'EN MORA'
+        prestamo.estado_cobranza = 'OVERDUE'
         prestamo.dias_mora = dias
         prestamo.saldo_mora = redondear(vencidas * s.valor_cuota + cuotaBase * 0.0021 * dias)
         prestamo.proxima_fecha_pago = iso(primeraImpaga)
         prestamo.proximo_pago_valor = prestamo.saldo_mora
-      } else if (cob === 'VENCE HOY') {
-        prestamo.estado_cobranza = 'VENCE HOY'
+      } else if (cob === 'DUE TODAY') {
+        prestamo.estado_cobranza = 'DUE TODAY'
         prestamo.proxima_fecha_pago = iso(hoy)
       } else {
-        prestamo.estado_cobranza = 'AL DÍA'
+        prestamo.estado_cobranza = 'CURRENT'
         prestamo.proxima_fecha_pago = iso(due(pagadas + 1))
       }
     }

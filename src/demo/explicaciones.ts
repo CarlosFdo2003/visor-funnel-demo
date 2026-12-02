@@ -1,4 +1,4 @@
-// Texto de las tarjetas "Qué riesgo mitiga" de cada ventana.
+// Copy for the "What this prevents" cards shown on every view.
 
 export interface Explicacion {
   titulo: string
@@ -7,129 +7,142 @@ export interface Explicacion {
 }
 
 export const EXPLICACION_INICIO: Explicacion = {
-  titulo: 'Vista general del funnel',
+  titulo: 'Funnel overview',
   mitiga:
-    'Solicitudes que se quedan quietas sin que nadie lo note. Antes, el estado de cada crédito estaba repartido en un Google Sheet de más de 40 columnas y 5 pestañas, y para saber quién tenía la pelota había que preguntar.',
+    'Applications that stall without anyone noticing. Before this tool, the state of every loan was spread across a Google Sheet with 40+ columns and 5 tabs, and finding out who was on the hook meant asking around.',
   como: [
-    'Cada solicitud tiene una sola etapa activa, calculada a partir de los datos y no marcada a mano.',
-    'Cada etapa tiene un responsable visible, así nada queda sin dueño.',
-    'Los indicadores de riesgo, mora y desembolsos vencidos se recalculan con cada sincronización.',
+    'Every application has exactly one active stage, computed from the data instead of set by hand.',
+    'Every stage has a visible owner, so nothing is left without one.',
+    'Risk, delinquency and overdue-disbursement indicators are recalculated on every sync.',
   ],
 }
 
 export const EXPLICACION_ETAPA: Record<number, Explicacion> = {
   1: {
-    titulo: 'Etapa 1 · Aprobación',
+    titulo: 'Stage 1 · Approval',
     mitiga:
-      'Solicitudes que esperan días una decisión de crédito mientras el cliente y el partner se enfrían.',
+      'Applications waiting days for a credit decision while the client and the partner lose interest.',
     como: [
-      'Cualquier estado que no sea uno de los "Aprobado" conocidos cae aquí. Si alguien agrega un valor nuevo al dropdown, la solicitud nunca se cuela a las etapas siguientes.',
-      'El estado se cambia aquí mismo y se escribe en Supabase y en el Sheet de forma síncrona.',
+      'Any status that is not one of the known "Approved" values lands here. If someone adds a new value to the dropdown, the application can never slip into later stages.',
+      'The status is edited right here and written to Supabase and the Sheet synchronously.',
     ],
   },
   2: {
-    titulo: 'Etapa 2 · Firma de contrato',
+    titulo: 'Stage 2 · Contract signing',
     mitiga:
-      'Seguir con el proceso sin contrato firmado: sin contrato no hay una obligación que se pueda cobrar.',
+      'Moving forward without a signed contract. Without a contract, there is no enforceable obligation.',
     como: [
-      'La solicitud solo avanza cuando existe la URL del contrato firmado.',
-      'El botón de WhatsApp le arma al vendedor un mensaje con el link de firma listo para reenviarlo al cliente.',
+      'The application only advances once the signed-contract URL exists.',
+      'The WhatsApp button drafts a message for the sales rep with the signing link, ready to forward to the client.',
     ],
   },
   3: {
-    titulo: 'Etapa 3 · Certificado',
+    titulo: 'Stage 3 · Certificate',
     mitiga:
-      'Activar créditos sin el certificado de respaldo completo, que es un riesgo documental y de cumplimiento.',
-    como: [
-      'Si un préstamo se activa sin certificado, aparece en Riesgos como "Falta certificado".',
-    ],
+      'Activating loans without a complete supporting certificate, which is a documentation and compliance risk.',
+    como: ['If a loan is activated without its certificate, it shows up in Risks as "Missing certificate".'],
   },
   4: {
-    titulo: 'Etapa 4 · Data de máquina',
+    titulo: 'Stage 4 · Machine data',
     mitiga:
-      'Una garantía mobiliaria sobre un bien mal identificado. Sin tipo, referencia, serie y valor, la GM no se puede inscribir y la garantía no se puede ejecutar.',
+      'Collateral registered over a poorly identified asset. Without type, model, serial number and value, the lien cannot be registered or enforced.',
     como: [
-      'Solo aplica a créditos con GM. La solicitud no avanza hasta que estén los 4 campos.',
-      'La edición es en línea: completa los campos y la solicitud pasa sola a la etapa 5.',
-      'Un préstamo que ya tiene LOAN ID pero le falta la data de máquina se queda aquí bloqueado, no pasa a Desembolso.',
+      'Only applies to loans backed by collateral. The application does not advance until all 4 fields are filled.',
+      'Editing is inline: fill in the fields and the application moves on to stage 5 by itself.',
+      'A loan that already has a LOAN ID but is missing machine data stays blocked here instead of moving to Disbursement.',
     ],
   },
   5: {
-    titulo: 'Etapa 5 · Firma de GM',
+    titulo: 'Stage 5 · Collateral signing',
     mitiga:
-      'Entregar dinero sin la garantía firmada. Es el riesgo de mayor pérdida potencial del proceso.',
+      'Handing out money without signed collateral. This is the step with the largest potential loss in the whole process.',
     como: [
-      'Aunque el préstamo ya esté activado, si la GM no está firmada se muestra aquí y no en "Desembolso".',
-      'Si se desembolsa de todas formas, se dispara el riesgo crítico "Desembolsado sin GM".',
+      'Even if the loan is already activated, it shows here (not in "Disbursement") while the collateral is unsigned.',
+      'If it gets disbursed anyway, the critical risk "Disbursed without collateral" fires.',
     ],
   },
   6: {
-    titulo: 'Etapa 6 · Activación y entrega',
+    titulo: 'Stage 6 · Activation & delivery',
     mitiga:
-      'Activar un crédito por una máquina que el cliente nunca recibió, ya sea por una entrega fallida o por fraude del partner.',
+      'Activating a loan for a machine the client never received, whether because of a failed delivery or partner fraud.',
     como: [
-      'Checklist con evidencia: acta de entrega, fotos de la máquina y del local, y confirmación del cliente por WhatsApp.',
-      'Si el cliente responde "No he recibido máquina", la fila se pone roja y se dispara el riesgo de mayor severidad.',
-      '"Activar" crea el préstamo mediante un webhook de Make, y la solicitud pasa a Desembolso.',
+      'Evidence checklist: delivery certificate, photos of the machine and the storefront, and client confirmation via WhatsApp.',
+      'If the client replies "I have not received the machine", the row turns red and the highest-severity risk fires.',
+      '"Activate" creates the loan through a Make webhook, and the application moves on to Disbursement.',
     ],
   },
   7: {
-    titulo: 'Etapa 7 · Desembolso',
+    titulo: 'Stage 7 · Disbursement',
     mitiga:
-      'Pagarle tarde al partner, lo que deteriora la relación comercial, o desembolsar sin haber cumplido los pasos anteriores.',
+      'Paying the partner late, which damages the commercial relationship, or disbursing before the previous steps are done.',
     como: [
-      'Los desembolsos que pasan su fecha aproximada aparecen en Riesgos con los días de retraso.',
-      'Cuando el desembolso se marca como hecho, el préstamo pasa a Cobranza y se calcula su primera fecha de pago.',
+      'Disbursements past their expected date show up in Risks with the number of days late.',
+      'Once marked as disbursed, the loan moves to Collections and its first due date is calculated.',
     ],
   },
   8: {
-    titulo: 'Etapa 8 · Cobranza',
+    titulo: 'Stage 8 · Collections',
     mitiga:
-      'Mora que crece sin seguimiento. Cada día de mora reduce la probabilidad de recuperar la cartera.',
+      'Delinquency that grows without follow-up. Every day overdue lowers the chance of recovering the loan.',
     como: [
-      'Filtra por estado (al día, vence hoy, en mora) para priorizar la gestión del día.',
-      'El detalle de cada préstamo muestra el historial de pagos dividido en capital, intereses, comisión e IVA.',
+      'Filter by status (current, due today, overdue) to prioritize the day’s collection work.',
+      'Each loan’s detail shows its payment history split into principal, interest, fees and VAT.',
     ],
   },
 }
 
 export const EXPLICACION_RIESGOS: Explicacion = {
-  titulo: 'Detección de pasos saltados',
+  titulo: 'Skipped-step detection',
   mitiga:
-    'Errores de proceso que se descubren semanas después, cuando el dinero ya salió. Cada regla compara lo que debió pasar con lo que pasó realmente.',
+    'Process errors discovered weeks later, after the money is already gone. Each rule compares what should have happened with what actually happened.',
   como: [
-    'Hay 7 reglas, ordenadas por severidad: lo más grave aparece arriba.',
-    'Los préstamos anteriores a la migración (legacy) se marcan aparte y se pueden ocultar. Sus huecos de datos son conocidos y no son pasos que alguien se haya saltado.',
-    'Cada riesgo tiene un responsable al que hay que notificar.',
+    '7 rules, sorted by severity: the most serious issues appear first.',
+    'Loans from before the migration (legacy) are flagged separately and can be hidden. Their data gaps are known and are not steps anyone skipped.',
+    'Each risk has an owner who needs to be notified.',
   ],
 }
 
 export const DESCRIPCION_TIPO_RIESGO: Record<string, string> = {
-  cliente_niega_recepcion: 'El partner reportó la entrega, pero el cliente dice que no recibió la máquina. Requiere revisión humana antes de activar.',
-  desembolsado_sin_gm_firmada: 'El dinero ya salió y la garantía mobiliaria nunca se firmó. El préstamo queda sin garantía ejecutable.',
-  activado_sin_gm_firmada: 'Se activó con la GM pendiente. Hay que frenar el desembolso hasta que se firme.',
-  activado_sin_data_maquina: 'Se activó sin identificar bien la máquina, así que la GM no se puede inscribir.',
-  activado_sin_certificado: 'Se activó sin el certificado de respaldo completo.',
-  desembolso_vencido_pendiente: 'Pasó la fecha prometida al partner y el desembolso sigue pendiente.',
-  loan_sin_registro_desembolso: 'Hay un LOAN ID sin fila de desembolso: es un problema de integridad de datos en la sincronización.',
+  cliente_niega_recepcion:
+    'The partner reported the delivery, but the client says they never received the machine. Needs human review before activating.',
+  desembolsado_sin_gm_firmada:
+    'The money already went out and the collateral agreement was never signed. The loan has no enforceable collateral.',
+  activado_sin_gm_firmada: 'Activated with the collateral still unsigned. Disbursement must be held until it is signed.',
+  activado_sin_data_maquina: 'Activated without properly identifying the machine, so the lien cannot be registered.',
+  activado_sin_certificado: 'Activated without a complete supporting certificate.',
+  desembolso_vencido_pendiente: 'The date promised to the partner has passed and the disbursement is still pending.',
+  loan_sin_registro_desembolso:
+    'A LOAN ID exists with no disbursement row: a data-integrity problem in the sync.',
 }
 
 export const EXPLICACION_STATS: Explicacion = {
-  titulo: 'Cartera por partner',
+  titulo: 'Portfolio by partner',
   mitiga:
-    'Depender de un partner cuya cartera se está deteriorando sin verlo a tiempo, y no tener visibilidad de cuánto se concentra en cada uno.',
+    'Depending on a partner whose portfolio is deteriorating without seeing it in time, and not knowing how concentrated the book is in each one.',
   como: [
-    'El total desembolsado se puede filtrar por la fecha real de desembolso. La mora siempre muestra el estado de hoy.',
-    '"Agrupar por alias" junta las razones sociales distintas de una misma marca.',
+    'Total disbursed can be filtered by the actual disbursement date. Delinquency always reflects today’s status.',
+    '"Group by brand" merges different legal entities that belong to the same brand.',
   ],
 }
 
 export const EXPLICACION_DETALLE: Explicacion = {
-  titulo: 'Expediente del crédito',
+  titulo: 'Loan file',
   mitiga:
-    'Auditorías y reclamos que obligan a reconstruir la historia de un crédito saltando entre 5 pestañas del Sheet.',
+    'Audits and disputes that force you to rebuild a loan’s history by jumping between 5 tabs of a spreadsheet.',
   como: [
-    'Una línea de tiempo con las 8 etapas. Los nodos en ámbar marcan etapas que se saltaron.',
-    'Contrato, GM, máquina, evidencia de entrega, desembolso y pagos, todo en una sola vista.',
+    'A timeline with all 8 stages. Amber nodes mark stages that were skipped.',
+    'Contract, collateral, machine, delivery evidence, disbursement and payments, all in one view.',
   ],
+}
+
+// Short copy for the guided tour of the Funnel tabs.
+export const TOUR_ETAPA: Record<number, { quien: string; que: string }> = {
+  1: { quien: 'Credit risk', que: 'Credit risk reviews each new application and approves or rejects it.' },
+  2: { quien: 'Client / Partner', que: 'The client e-signs the financing contract. You can nudge the sales rep via WhatsApp.' },
+  3: { quien: 'Back office', que: 'Back office completes the supporting certificate for the loan.' },
+  4: { quien: 'Operations', que: 'Operations records the model, serial number and value of the financed machine.' },
+  5: { quien: 'Operations', que: 'The client signs the collateral agreement over the machine.' },
+  6: { quien: 'Activations', que: 'Delivery evidence is checked, and then the loan is activated.' },
+  7: { quien: 'Treasury', que: 'Treasury pays the partner that sold the machine.' },
+  8: { quien: 'Collections', que: 'The client pays monthly installments. Overdue loans show up here.' },
 }

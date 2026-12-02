@@ -1,51 +1,55 @@
-# Visor Funnel Operativo · Live demo
+# Operations Funnel · Live demo
 
-Demo pública, **con datos ficticios**, de una herramienta interna que construí para **Platam Pay**, una fintech colombiana que financia maquinaria en cuotas para pequeños negocios: panaderías, confecciones, restaurantes, etc.
+**Live:** https://visor-funnel-demo.vercel.app
 
-El visor sigue cada solicitud de crédito a través de 8 etapas, desde la aprobación hasta la cobranza, y **detecta automáticamente cuándo alguien se saltó un paso que protege el dinero**: por ejemplo, desembolsar sin la garantía mobiliaria firmada, o activar un crédito por una máquina que el cliente dice no haber recibido.
+A public demo, **with fictional data**, of an internal tool I built for **Platam Pay**, a Colombian fintech that finances machinery for small businesses (bakeries, garment workshops, restaurants…) in monthly installments.
 
-Cada vista de la demo trae una tarjeta **"Qué riesgo mitiga"** que explica el porqué de negocio.
+The app follows every loan application through 8 stages, from credit approval to collections, and **automatically flags when someone skips a step that protects the money**. Examples: disbursing without a signed collateral agreement, or activating a loan for a machine the client says they never received.
 
-## Qué hay en la demo
+Every view has a **"What this prevents"** card that explains the business reason behind it, and the Funnel has a guided tour on first visit.
 
-| Vista | Para qué sirve |
+## What's in the demo
+
+| View | What it does |
 | --- | --- |
-| **Inicio** | Conteo por etapa con un responsable por etapa, más los indicadores de riesgos, mora y desembolsos vencidos |
-| **Funnel (8 etapas)** | Edición en línea, activación, marcar desembolso, WhatsApp prellenado al vendedor y checklist de entrega con evidencia |
-| **Riesgos** | 7 reglas de detección de pasos saltados, ordenadas por severidad, con el toggle de legacy |
-| **Stats** | Cartera por partner, filtro por fecha de desembolso y agrupación por alias |
-| **Detalle** | Expediente completo: línea de tiempo con etapas saltadas, documentos, desembolso y pagos |
+| **Home** | Count per stage with an owner for each, plus active risks, overdue loans and overdue disbursements |
+| **Funnel (8 stages)** | Inline editing, activation, marking disbursements, pre-filled WhatsApp nudges to sales reps, and a delivery-evidence checklist |
+| **Risks** | 7 skipped-step detection rules sorted by severity, with a toggle for legacy loans |
+| **Stats** | Portfolio by partner, filtering by disbursement date and grouping by brand |
+| **Loan file** | Full history: timeline with skipped stages, documents, disbursement and payments |
 
-Las acciones **sí funcionan**:
-- Al activar una solicitud se crea el préstamo y pasa a Desembolso.
-- Al marcar el desembolso, el préstamo pasa a Cobranza.
-- Al completar la data de máquina, la solicitud avanza de etapa.
-- Los riesgos aparecen y desaparecen según el estado de cada solicitud.
+**Actions actually work**:
+- Activating an application creates the loan and moves it to Disbursement.
+- Marking it disbursed moves it to Collections.
+- Completing the machine data advances the application to the next stage.
+- Risks appear and disappear as the state of each application changes.
 
-Todo se guarda en el `localStorage` del navegador. "Reiniciar demo" restaura la data original.
+Everything is stored in your browser's `localStorage`. "Reset demo" restores the original data.
 
-## Arquitectura
+## Architecture
 
-**En producción:**
+**In production:**
 
 ```
-Google Sheets (fuente operativa) ⇄ sincronización (Apps Script cron + FastAPI) ⇄ Supabase (Postgres)
-                                                                            │
-                         Vistas SQL: v_etapa_activa · v_riesgos · v_stats_partner
-                                                                            │
-                     React + TypeScript (Vite, TanStack Query, Tailwind) ← FastAPI en Vercel
-                                                                            │
-                                Escrituras síncronas Supabase + Sheet · webhooks de Make
+Google Sheets (operational source) ⇄ sync (Apps Script cron + FastAPI) ⇄ Supabase (Postgres)
+                                                                       │
+                     SQL views: v_etapa_activa · v_riesgos · v_stats_partner
+                                                                       │
+                React + TypeScript (Vite, TanStack Query, Tailwind) ← FastAPI on Vercel
+                                                                       │
+                       Synchronous writes to Supabase + Sheet · Make webhooks
 ```
 
-**En esta demo**, el backend se reemplaza por [`src/demo/`](src/demo):
-- [`seed.ts`](src/demo/seed.ts) genera la data ficticia con una semilla fija. Las fechas se calculan relativas a hoy, así que la mora y los desembolsos vencidos siempre se ven al día.
-- [`engine.ts`](src/demo/engine.ts) reimplementa regla por regla las vistas SQL y los servicios de escritura.
-- [`mockServer.ts`](src/demo/mockServer.ts) expone las mismas rutas y los mismos payloads que la API real, con latencia simulada.
+**In this demo**, the backend is replaced by [`src/demo/`](src/demo):
+- [`seed.ts`](src/demo/seed.ts) generates the fictional data from a fixed seed. Dates are relative to today, so delinquency and overdue disbursements always look current.
+- [`engine.ts`](src/demo/engine.ts) reimplements the SQL views and write services, rule by rule.
+- [`mockServer.ts`](src/demo/mockServer.ts) exposes the same routes and payloads as the real API, with simulated latency.
 
-El frontend es el mismo de producción. El único punto de cambio es [`src/lib/api.ts`](src/lib/api.ts).
+The frontend is the same as in production. The only point where the two differ is [`src/lib/api.ts`](src/lib/api.ts).
 
-## Correr local
+> Internal identifiers (`etapa`, `solicitud`, `desembolso`…) are kept in Spanish, as in the production codebase. The UI is in English.
+
+## Run locally
 
 ```bash
 npm install
@@ -54,4 +58,4 @@ npm run dev
 
 ---
 
-Todos los nombres, documentos, teléfonos, montos y documentos son ficticios. La marca Platam Pay se usa con fines de portafolio.
+All names, ID numbers, phone numbers, amounts and documents are fictional. The Platam Pay brand is used for portfolio purposes.

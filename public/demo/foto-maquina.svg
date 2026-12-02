@@ -21,12 +21,12 @@
   <circle cx="531" cy="220" r="13" fill="#475569" stroke="#94A3B8" stroke-width="2"/>
   <circle cx="531" cy="260" r="13" fill="#475569" stroke="#94A3B8" stroke-width="2"/>
   <rect x="500" y="320" width="62" height="38" rx="3" fill="#f8fafc" stroke="#94A3B8"/>
-  <text x="531" y="336" text-anchor="middle" font-size="8" fill="#334155">MODELO / SERIE</text>
+  <text x="531" y="336" text-anchor="middle" font-size="8" fill="#334155">MODEL / SERIAL</text>
   <text x="531" y="350" text-anchor="middle" font-size="8" font-weight="700" fill="#334155">SN·DEMO</text>
   <rect x="235" y="400" width="330" height="18" rx="4" fill="#64748B"/>
   <rect x="230" y="490" width="30" height="16" fill="#334155"/><rect x="540" y="490" width="30" height="16" fill="#334155"/>
-  <rect x="20" y="20" width="250" height="34" rx="6" fill="#000" opacity="0.55"/>
-  <text x="34" y="43" font-size="15" fill="#fff">📷 Foto de entrega · equipo instalado</text>
+  <rect x="20" y="20" width="325" height="34" rx="6" fill="#000" opacity="0.55"/>
+  <text x="34" y="43" font-size="15" fill="#fff">📷 Delivery photo · equipment installed</text>
   <g transform="rotate(-12 660 90)" opacity="0.8">
     <rect x="590" y="62" width="140" height="52" rx="6" fill="none" stroke="#DC2626" stroke-width="3"/>
     <text x="660" y="96" text-anchor="middle" font-size="20" font-weight="900" fill="#DC2626">DEMO</text>

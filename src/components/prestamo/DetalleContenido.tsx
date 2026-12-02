@@ -11,11 +11,11 @@ import { useToast } from '../ui/Toast'
 import type { PrestamoDetalle } from '../../types/prestamo'
 
 const ESTADO_APROBACION_COLOR: Record<string, string> = {
-  Rechazado: 'bg-error-100 text-error-600',
-  'Aprobado - Activo': 'bg-primary-100 text-primary-600',
-  'Aprobado - Firmado': 'bg-primary-100 text-primary-600',
-  'Aprobado - Pagado': 'bg-primary-100 text-primary-600',
-  'Aprobado - En Firma': 'bg-tertiary-100 text-tertiary-600',
+  Rejected: 'bg-error-100 text-error-600',
+  'Approved - Active': 'bg-primary-100 text-primary-600',
+  'Approved - Signed': 'bg-primary-100 text-primary-600',
+  'Approved - Paid': 'bg-primary-100 text-primary-600',
+  'Approved - Signing': 'bg-tertiary-100 text-tertiary-600',
 }
 
 export function DetalleContenido({ data }: { data: PrestamoDetalle }) {
@@ -34,7 +34,7 @@ export function DetalleContenido({ data }: { data: PrestamoDetalle }) {
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-xl font-bold text-dark-950">
-                {(s.nombre_razon_social as string) || 'Sin nombre'}
+                {(s.nombre_razon_social as string) || 'No name'}
               </h1>
               {estadoAprobacion && (
                 <Badge className={ESTADO_APROBACION_COLOR[estadoAprobacion] ?? 'bg-dark-100 text-dark-600'}>
@@ -81,28 +81,28 @@ export function DetalleContenido({ data }: { data: PrestamoDetalle }) {
 
         {(desembolso || loanId) && (
           <div className="rounded-xl border border-dark-100 bg-white p-4">
-            <h3 className="mb-3 text-sm font-semibold text-dark-950">Desembolso</h3>
+            <h3 className="mb-3 text-sm font-semibold text-dark-950">Disbursement</h3>
             <dl className="space-y-2 text-sm">
               <div className="flex justify-between">
-                <dt className="text-dark-400">Fecha aprox.</dt>
+                <dt className="text-dark-400">Expected date</dt>
                 <dd className="text-dark-950">
                   {formatDate((desembolso?.fecha_desembolso_aprox as string) ?? null)}
                 </dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-dark-400">Fecha real</dt>
+                <dt className="text-dark-400">Actual date</dt>
                 <dd className="text-dark-950">
                   {formatDate((desembolso?.fecha_desembolso_real as string) ?? null)}
                 </dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-dark-400">Monto</dt>
+                <dt className="text-dark-400">Amount</dt>
                 <dd className="text-dark-950">
                   {formatCurrency((desembolso?.monto_desembolsar as number) ?? null)}
                 </dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-dark-400">Comprobante</dt>
+                <dt className="text-dark-400">Receipt</dt>
                 <dd>
                   {desembolso?.comprobante_url ? (
                     <a
@@ -111,7 +111,7 @@ export function DetalleContenido({ data }: { data: PrestamoDetalle }) {
                       rel="noreferrer"
                       className="text-tertiary-600 hover:text-tertiary-700"
                     >
-                      Ver
+                      View
                     </a>
                   ) : (
                     <span className="text-dark-300">—</span>
@@ -123,14 +123,14 @@ export function DetalleContenido({ data }: { data: PrestamoDetalle }) {
         )}
 
         <div className="rounded-xl border border-dark-100 bg-white p-4">
-          <h3 className="mb-3 text-sm font-semibold text-dark-950">Contacto comercial</h3>
+          <h3 className="mb-3 text-sm font-semibold text-dark-950">Sales contact</h3>
           <dl className="space-y-2 text-sm">
             <div className="flex justify-between">
-              <dt className="text-dark-400">Vendedor</dt>
+              <dt className="text-dark-400">Sales rep</dt>
               <dd className="text-dark-950">{(s.vendedor as string) || '—'}</dd>
             </div>
             <div className="flex items-center justify-between">
-              <dt className="text-dark-400">Contacto</dt>
+              <dt className="text-dark-400">Phone</dt>
               <dd className="flex items-center gap-2">
                 {s.contacto_vendedor ? (
                   <>
@@ -140,9 +140,9 @@ export function DetalleContenido({ data }: { data: PrestamoDetalle }) {
                     <button
                       onClick={() => {
                         navigator.clipboard.writeText(String(s.contacto_vendedor))
-                        show('Copiado al portapapeles', 'success')
+                        show('Copied to clipboard', 'success')
                       }}
-                      title="Copiar"
+                      title="Copy"
                       className="text-dark-300 hover:text-dark-600"
                     >
                       <Copy className="h-3.5 w-3.5" />
@@ -158,7 +158,7 @@ export function DetalleContenido({ data }: { data: PrestamoDetalle }) {
 
         {loanId && (
           <div className="rounded-xl border border-dark-100 bg-white p-4">
-            <h3 className="mb-3 text-sm font-semibold text-dark-950">Entrega de máquina</h3>
+            <h3 className="mb-3 text-sm font-semibold text-dark-950">Machine delivery</h3>
             <div className="text-sm">
               <ChecklistEntrega
                 actaUrl={s.acta_entrega_url as string | null}
@@ -178,22 +178,22 @@ export function DetalleContenido({ data }: { data: PrestamoDetalle }) {
 
         {prestamo && (
           <div className="rounded-xl border border-dark-100 bg-white p-4">
-            <h3 className="mb-3 text-sm font-semibold text-dark-950">Préstamo</h3>
+            <h3 className="mb-3 text-sm font-semibold text-dark-950">Loan</h3>
             <dl className="space-y-2 text-sm">
               <div className="flex justify-between">
-                <dt className="text-dark-400">Capital original</dt>
+                <dt className="text-dark-400">Original principal</dt>
                 <dd className="text-dark-950">
                   {formatCurrency(prestamo.capital_original as number | null)}
                 </dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-dark-400">Saldo vigente</dt>
+                <dt className="text-dark-400">Outstanding principal</dt>
                 <dd className="text-dark-950">
                   {formatCurrency(prestamo.saldo_capital_vigente as number | null)}
                 </dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-dark-400">Días de mora</dt>
+                <dt className="text-dark-400">Days overdue</dt>
                 <dd className="text-dark-950">{(prestamo.dias_mora as number) ?? 0}</dd>
               </div>
             </dl>

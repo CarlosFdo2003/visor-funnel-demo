@@ -3,9 +3,9 @@ import { AlertTriangle, BarChart3, Home, Layers } from 'lucide-react'
 import clsx from 'clsx'
 
 export const NAV_ITEMS = [
-  { to: '/', label: 'Inicio', icon: Home },
+  { to: '/', label: 'Home', icon: Home },
   { to: '/funnel/1', label: 'Funnel', icon: Layers },
-  { to: '/riesgos', label: 'Riesgos', icon: AlertTriangle },
+  { to: '/riesgos', label: 'Risks', icon: AlertTriangle },
   { to: '/stats', label: 'Stats', icon: BarChart3 },
 ]
 

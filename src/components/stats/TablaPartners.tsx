@@ -8,12 +8,12 @@ export function TablaPartners({ partners }: { partners: PartnerStats[] }) {
         <thead className="border-b border-dark-100 bg-dark-50 text-xs font-semibold uppercase text-dark-400">
           <tr>
             <th className="px-3 py-2">Partner</th>
-            <th className="px-3 py-2">Comentario</th>
-            <th className="px-3 py-2 text-right">Desembolsado</th>
-            <th className="px-3 py-2 text-right">Préstamos</th>
-            <th className="px-3 py-2 text-right">En mora</th>
-            <th className="px-3 py-2 text-right">Saldo mora</th>
-            <th className="px-3 py-2 text-right">Al día</th>
+            <th className="px-3 py-2">Notes</th>
+            <th className="px-3 py-2 text-right">Disbursed</th>
+            <th className="px-3 py-2 text-right">Loans</th>
+            <th className="px-3 py-2 text-right">Overdue</th>
+            <th className="px-3 py-2 text-right">Overdue balance</th>
+            <th className="px-3 py-2 text-right">Current</th>
           </tr>
         </thead>
         <tbody>

@@ -45,7 +45,7 @@ export function PanelRiesgo({ clave, explicacion }: { clave: string; explicacion
         </span>
         <span className="flex-1">
           <span className="block text-[11px] font-semibold uppercase tracking-wide text-primary-700">
-            Qué riesgo mitiga
+            What this prevents
           </span>
           <span className="block text-sm font-semibold text-dark-950">{explicacion.titulo}</span>
         </span>

@@ -42,7 +42,7 @@ export function TopBar() {
   return (
     <header className="flex items-center justify-between gap-3 border-b border-dark-100 bg-white px-4 py-3 md:px-6">
       <div className="relative w-full max-w-md">
-        <SearchBar placeholder="Buscar por nombre, documento o LOAN ID..." onSearch={handleSearch} />
+        <SearchBar placeholder="Search by name, ID number or LOAN ID..." onSearch={handleSearch} />
         {open && resultados.length > 0 && (
           <div className="absolute z-40 mt-1 w-full rounded-lg border border-dark-100 bg-white shadow-lg">
             {resultados.slice(0, 8).map((r) => (
@@ -54,7 +54,7 @@ export function TopBar() {
                 <span className="font-medium text-dark-950">{r.nombre_razon_social}</span>
                 <span className="text-xs text-dark-400">
                   {r.partner_alias} ·{' '}
-                  {r.loan_id ?? (r.etapa_num === 0 ? 'Fuera del funnel' : `Etapa ${r.etapa_num}`)}
+                  {r.loan_id ?? (r.etapa_num === 0 ? 'Out of funnel' : `Stage ${r.etapa_num}`)}
                 </span>
               </button>
             ))}
@@ -66,7 +66,7 @@ export function TopBar() {
         className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-dark-500 hover:bg-dark-50 hover:text-dark-950"
       >
         <LogOut className="h-4 w-4" />
-        Salir
+        Exit
       </button>
     </header>
   )

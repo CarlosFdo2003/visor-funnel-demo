@@ -6,18 +6,18 @@ export function TablaPagos({ pagos }: { pagos: Pago[] }) {
 
   return (
     <div className="rounded-xl border border-dark-100 bg-white p-4">
-      <h3 className="mb-3 text-sm font-semibold text-dark-950">Pagos</h3>
+      <h3 className="mb-3 text-sm font-semibold text-dark-950">Payments</h3>
       {pagos.length === 0 ? (
-        <p className="text-sm text-dark-400">Sin pagos registrados todavía.</p>
+        <p className="text-sm text-dark-400">No payments recorded yet.</p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead className="text-xs uppercase text-dark-400">
               <tr>
-                <th className="py-1.5">Fecha</th>
-                <th className="py-1.5">Tipo</th>
-                <th className="py-1.5">Medio</th>
-                <th className="py-1.5 text-right">Valor</th>
+                <th className="py-1.5">Date</th>
+                <th className="py-1.5">Type</th>
+                <th className="py-1.5">Method</th>
+                <th className="py-1.5 text-right">Amount</th>
               </tr>
             </thead>
             <tbody>

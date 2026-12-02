@@ -39,7 +39,7 @@ export function GraficoDesembolsos({ partners }: { partners: PartnerStats[] }) {
 
   return (
     <div className="rounded-xl border border-dark-100 bg-white p-4">
-      <h3 className="mb-4 text-sm font-semibold text-dark-950">Desembolsado por partner</h3>
+      <h3 className="mb-4 text-sm font-semibold text-dark-950">Disbursed by partner</h3>
       <ResponsiveContainer width="100%" height={280}>
         <BarChart data={data} margin={{ top: 8, right: 8, left: 8, bottom: 8 }}>
           <CartesianGrid vertical={false} stroke="#E2E8F0" strokeWidth={1} />

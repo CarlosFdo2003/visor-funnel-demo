@@ -28,7 +28,7 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   if (path !== '/auth/login' && !isAuthenticated()) {
     clearToken()
     window.location.href = '/login'
-    throw new ApiError(401, 'authentication_error', 'Sesión cerrada por inactividad')
+    throw new ApiError(401, 'authentication_error', 'Session closed due to inactivity')
   }
 
   const token = getToken()
@@ -46,7 +46,7 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   if (response.status === 401) {
     clearToken()
     window.location.href = '/login'
-    throw new ApiError(401, 'authentication_error', 'Sesión expirada')
+    throw new ApiError(401, 'authentication_error', 'Session expired')
   }
 
   if (response.status >= 400) {
@@ -56,7 +56,7 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
     throw new ApiError(
       response.status,
       obj?.code ?? 'unknown_error',
-      obj?.message ?? (typeof error === 'string' ? error : 'Error inesperado'),
+      obj?.message ?? (typeof error === 'string' ? error : 'Unexpected error'),
       obj?.details,
     )
   }

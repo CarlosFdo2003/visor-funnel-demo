@@ -22,5 +22,5 @@ export const router = createBrowserRouter([
       { path: 'solicitud/:idSolicitud', element: <DetalleSolicitud /> },
     ],
   },
-  { path: '*', element: <div className="p-8 text-center text-dark-500">Página no encontrada</div> },
+  { path: '*', element: <div className="p-8 text-center text-dark-500">Page not found</div> },
 ])

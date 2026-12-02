@@ -17,7 +17,7 @@ export function SolicitudRow({ etapa, item }: { etapa: number; item: FunnelItem 
   // Addendum "Flujo de Acta de Entrega": el cliente respondió que NO recibió
   // la máquina pese a que el partner marcó la entrega -- misma contradicción
   // que dispara el riesgo `cliente_niega_recepcion`, se resalta la fila igual.
-  const clienteNiegaRecepcion = item.campos_etapa.confirmacion_cliente === 'No he recibido máquina'
+  const clienteNiegaRecepcion = item.campos_etapa.confirmacion_cliente === 'I have not received the machine'
 
   function handlePatchCampo(field: string, value: unknown) {
     patchSolicitud.mutate({ idSolicitud: item.id_solicitud, field, value, etapa })
@@ -33,29 +33,29 @@ export function SolicitudRow({ etapa, item }: { etapa: number; item: FunnelItem 
   }
 
   async function handleActivar() {
-    patchSolicitud.mutate({ idSolicitud: item.id_solicitud, field: 'activar', value: 'Activado', etapa })
+    patchSolicitud.mutate({ idSolicitud: item.id_solicitud, field: 'activar', value: 'Activated', etapa })
   }
 
   async function handleMarcarDesembolsado() {
     if (!item.loan_id) return
     try {
-      await api.prestamos.patch(item.loan_id, 'estado_desembolso', 'Desembolsado')
-      show(`Desembolso de ${item.loan_id} registrado. Pasa a Cobranza.`, 'success')
+      await api.prestamos.patch(item.loan_id, 'estado_desembolso', 'Disbursed')
+      show(`Disbursement for ${item.loan_id} recorded. Moved to Collections.`, 'success')
       queryClient.invalidateQueries({ queryKey: ['funnel'] })
       queryClient.invalidateQueries({ queryKey: ['inicio'] })
       queryClient.invalidateQueries({ queryKey: ['riesgos'] })
       queryClient.invalidateQueries({ queryKey: ['stats'] })
     } catch {
-      show('No se pudo marcar el desembolso.', 'error')
+      show('Could not mark the disbursement.', 'error')
     }
   }
 
   async function handleReenviarMensajes() {
     try {
       await api.solicitudes.reenviarMensajes(item.id_solicitud)
-      show('Mensajes reenviados al asesor y al cliente.', 'success')
+      show('Messages resent to the sales rep and the client.', 'success')
     } catch {
-      show('No se pudieron reenviar los mensajes.', 'error')
+      show('Could not resend the messages.', 'error')
     }
   }
 

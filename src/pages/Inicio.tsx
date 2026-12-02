@@ -13,14 +13,14 @@ export function Inicio() {
     queryFn: api.inicio.get,
   })
 
-  if (isLoading) return <LoadingSpinner label="Cargando resumen..." />
-  if (error || !data) return <p className="text-error-600">No se pudo cargar el resumen.</p>
+  if (isLoading) return <LoadingSpinner label="Loading overview..." />
+  if (error || !data) return <p className="text-error-600">Could not load the overview.</p>
 
   return (
     <div className="space-y-8">
       <PanelRiesgo clave="inicio" explicacion={EXPLICACION_INICIO} />
       <div>
-        <h1 className="mb-4 text-2xl font-bold text-dark-950">Funnel operativo</h1>
+        <h1 className="mb-4 text-2xl font-bold text-dark-950">Operations funnel</h1>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {data.conteo_etapas.map((etapa) => (
             <button
@@ -45,21 +45,21 @@ export function Inicio() {
           <AlertTriangle className="h-8 w-8 text-error-500" />
           <div>
             <div className="text-2xl font-bold text-dark-950">{data.total_riesgos}</div>
-            <div className="text-sm text-dark-500">Riesgos activos</div>
+            <div className="text-sm text-dark-500">Active risks</div>
           </div>
         </button>
         <div className="flex items-center gap-3 rounded-xl border border-dark-100 bg-white p-4">
           <TrendingDown className="h-8 w-8 text-warning-500" />
           <div>
             <div className="text-2xl font-bold text-dark-950">{data.total_en_mora}</div>
-            <div className="text-sm text-dark-500">Préstamos en mora</div>
+            <div className="text-sm text-dark-500">Overdue loans</div>
           </div>
         </div>
         <div className="flex items-center gap-3 rounded-xl border border-dark-100 bg-white p-4">
           <Clock className="h-8 w-8 text-tertiary-500" />
           <div>
             <div className="text-2xl font-bold text-dark-950">{data.total_desembolsos_vencidos}</div>
-            <div className="text-sm text-dark-500">Desembolsos vencidos</div>
+            <div className="text-sm text-dark-500">Overdue disbursements</div>
           </div>
         </div>
       </div>

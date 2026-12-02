@@ -31,12 +31,12 @@ export function EtapaEspecifica({ etapa, item, onPatchCampo }: EtapaEspecificaPr
       <td className="px-3 py-2">
         <Badge
           className={
-            campos.estado_certificado === 'Completado'
+            campos.estado_certificado === 'Completed'
               ? 'bg-primary-100 text-primary-700'
               : 'bg-warning-100 text-warning-600'
           }
         >
-          {(campos.estado_certificado as string) || 'Pendiente'}
+          {(campos.estado_certificado as string) || 'Pending'}
         </Badge>
       </td>
     )
@@ -48,25 +48,25 @@ export function EtapaEspecifica({ etapa, item, onPatchCampo }: EtapaEspecificaPr
         <div className="grid grid-cols-2 gap-1 text-xs">
           <input
             className="rounded border border-dark-200 px-1.5 py-1"
-            placeholder="Tipo bien"
+            placeholder="Asset type"
             defaultValue={(campos.maquina_tipo_bien as string) ?? ''}
             onBlur={(e) => e.target.value !== String(campos.maquina_tipo_bien ?? '') && onPatchCampo('maquina_tipo_bien', e.target.value)}
           />
           <input
             className="rounded border border-dark-200 px-1.5 py-1"
-            placeholder="Referencia"
+            placeholder="Model"
             defaultValue={(campos.maquina_referencia as string) ?? ''}
             onBlur={(e) => e.target.value !== String(campos.maquina_referencia ?? '') && onPatchCampo('maquina_referencia', e.target.value)}
           />
           <input
             className="rounded border border-dark-200 px-1.5 py-1"
-            placeholder="Serie"
+            placeholder="Serial no."
             defaultValue={(campos.maquina_serie as string) ?? ''}
             onBlur={(e) => e.target.value !== String(campos.maquina_serie ?? '') && onPatchCampo('maquina_serie', e.target.value)}
           />
           <input
             className="rounded border border-dark-200 px-1.5 py-1"
-            placeholder="Valor"
+            placeholder="Value"
             defaultValue={(campos.maquina_valor as string) ?? ''}
             onBlur={(e) => e.target.value !== String(campos.maquina_valor ?? '') && onPatchCampo('maquina_valor', e.target.value)}
           />
@@ -77,15 +77,15 @@ export function EtapaEspecifica({ etapa, item, onPatchCampo }: EtapaEspecificaPr
 
   if (etapa === 6) {
     const gmOk = campos.gm_firmada_url != null
-    const certOk = campos.estado_certificado === 'Completado'
+    const certOk = campos.estado_certificado === 'Completed'
 
     return (
       <td className="px-3 py-2 text-xs">
         <div className={certOk ? 'text-primary-600' : 'text-warning-600'}>
-          Certificado: {certOk ? 'OK' : 'Pendiente'}
+          Certificate: {certOk ? 'OK' : 'Pending'}
         </div>
         <div className={gmOk ? 'text-primary-600' : 'text-dark-300'}>
-          GM: {gmOk ? 'Firmada' : 'N/A'}
+          Collateral: {gmOk ? 'Signed' : 'N/A'}
         </div>
 
         <ChecklistEntrega
@@ -108,7 +108,7 @@ export function EtapaEspecifica({ etapa, item, onPatchCampo }: EtapaEspecificaPr
   if (etapa === 7) {
     return (
       <td className="px-3 py-2 text-sm text-dark-500">
-        Aprox: {formatDate(campos.fecha_desembolso_aprox as string | null)}
+        Expected: {formatDate(campos.fecha_desembolso_aprox as string | null)}
       </td>
     )
   }
@@ -123,7 +123,7 @@ export function EtapaEspecifica({ etapa, item, onPatchCampo }: EtapaEspecificaPr
           </Badge>
         )}
         <div className="mt-1 text-xs text-dark-400">
-          {(campos.dias_mora as number) > 0 && `${campos.dias_mora} días mora · `}
+          {(campos.dias_mora as number) > 0 && `${campos.dias_mora} days overdue · `}
           {formatCurrency(campos.saldo_mora as number | null)}
         </div>
       </td>

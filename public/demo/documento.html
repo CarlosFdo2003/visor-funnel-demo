@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Documento demo</title>
+<title>Demo document</title>
 <style>
   :root { --verde: #16A34A; --tinta: #0A0E27; --gris: #64748B; --borde: #E2E8F0; }
   * { box-sizing: border-box; }
@@ -26,31 +26,31 @@
 <body>
   <div class="hoja">
     <div class="sello">DEMO</div>
-    <h1 id="titulo">Documento</h1>
+    <h1 id="titulo">Document</h1>
     <p class="sub" id="sub"></p>
     <span class="estado" id="estado"></span>
     <div class="linea"></div><div class="linea m"></div><div class="linea"></div><div class="linea c"></div>
     <div class="linea m"></div><div class="linea"></div><div class="linea c"></div>
     <div id="extra"></div>
   </div>
-  <p class="nota">Documento ficticio de la demo del Visor Funnel Operativo. En producción este enlace abre el documento real en el proveedor de firma o en Drive.</p>
+  <p class="nota">Fictional document from the Operations Funnel demo. In production this link opens the real document in the e-signature provider or Drive.</p>
 <script>
   const p = new URLSearchParams(location.search)
   const tipo = p.get('tipo') || 'documento'
   const id = (p.get('id') || '').replace(/\D/g, '')
   const T = {
-    'contrato':        ['Contrato de financiación en cuotas', 'Firmado electrónicamente', 'ok', true],
-    'firma-contrato':  ['Contrato de financiación en cuotas', 'Pendiente de firma del cliente', 'pend', false],
-    'gm':              ['Contrato de garantía mobiliaria', 'Firmado electrónicamente', 'ok', true],
-    'firma-gm':        ['Contrato de garantía mobiliaria', 'Pendiente de firma del cliente', 'pend', false],
-    'comprobante':     ['Comprobante de transferencia al partner', 'Transferencia exitosa', 'ok', null],
-  }[tipo] || ['Documento', 'Demo', 'ok', null]
+    'contrato':        ['Installment financing agreement', 'Electronically signed', 'ok', true],
+    'firma-contrato':  ['Installment financing agreement', 'Awaiting client signature', 'pend', false],
+    'gm':              ['Collateral (security interest) agreement', 'Electronically signed', 'ok', true],
+    'firma-gm':        ['Collateral (security interest) agreement', 'Awaiting client signature', 'pend', false],
+    'comprobante':     ['Partner transfer receipt', 'Transfer completed', 'ok', null],
+  }[tipo] || ['Document', 'Demo', 'ok', null]
   document.getElementById('titulo').textContent = T[0]
-  document.getElementById('sub').textContent = 'Solicitud #' + id + ' · Platam Pay'
+  document.getElementById('sub').textContent = 'Application #' + id + ' · Platam Pay'
   const e = document.getElementById('estado'); e.textContent = T[1]; e.className = 'estado ' + T[2]
   const extra = document.getElementById('extra')
-  if (T[3] === true) extra.innerHTML = '<div class="firma"><div>Firma del deudor · OTP verificado</div><div>Platam Pay · Representante</div></div>'
-  if (T[3] === false) extra.innerHTML = '<button class="btn" disabled>Firmar documento</button>'
+  if (T[3] === true) extra.innerHTML = '<div class="firma"><div>Borrower signature · OTP verified</div><div>Platam Pay · Authorized signatory</div></div>'
+  if (T[3] === false) extra.innerHTML = '<button class="btn" disabled>Sign document</button>'
   document.title = T[0] + ' · Demo'
 </script>
 </body>

@@ -16,7 +16,7 @@ export function ColumnaVendedor({ etapa, item }: { etapa: number; item: FunnelIt
             href={whatsappUrl}
             target="_blank"
             rel="noreferrer"
-            title={`Escribir a ${item.vendedor ?? 'vendedor'} por WhatsApp`}
+            title={`Message ${item.vendedor ?? 'sales rep'} on WhatsApp`}
             onClick={(e) => e.stopPropagation()}
             className="shrink-0 rounded-full p-1 text-primary-600 hover:bg-primary-100"
           >

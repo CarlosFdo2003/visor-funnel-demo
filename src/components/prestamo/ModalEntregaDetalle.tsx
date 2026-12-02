@@ -45,7 +45,7 @@ export function ModalEntregaDetalle({
             <h3 className="text-sm font-semibold text-dark-950">{titulo}</h3>
             <button
               onClick={onClose}
-              title="Cerrar"
+              title="Close"
               className="text-dark-300 hover:text-dark-600"
             >
               <X className="h-4 w-4" />
@@ -62,41 +62,41 @@ export function ModalEntregaDetalle({
             rel="noreferrer"
             className="mt-2 flex items-center gap-1 text-xs text-tertiary-600 hover:text-tertiary-700"
           >
-            Abrir en pestaña nueva <ExternalLink className="h-3 w-3" />
+            Open in new tab <ExternalLink className="h-3 w-3" />
           </a>
         </div>
 
         <div className="space-y-4 text-sm">
           <div>
             <h4 className="mb-1.5 text-xs font-semibold uppercase text-dark-400">
-              Garantía mobiliaria
+              Collateral
             </h4>
             {tieneGm ? (
               <span className={gmFirmadaUrl ? 'text-primary-600' : 'text-error-600'}>
-                {gmFirmadaUrl ? 'Firmada' : 'Sin firmar'}
+                {gmFirmadaUrl ? 'Signed' : 'Unsigned'}
               </span>
             ) : (
-              <span className="text-dark-400">No tiene GM</span>
+              <span className="text-dark-400">No collateral required</span>
             )}
           </div>
 
           <div>
-            <h4 className="mb-1.5 text-xs font-semibold uppercase text-dark-400">Data máquina</h4>
+            <h4 className="mb-1.5 text-xs font-semibold uppercase text-dark-400">Machine data</h4>
             <dl className="space-y-1.5">
               <div className="flex justify-between gap-2">
-                <dt className="text-dark-400">Tipo de bien</dt>
+                <dt className="text-dark-400">Asset type</dt>
                 <dd className="text-right text-dark-950">{maquinaTipoBien || '—'}</dd>
               </div>
               <div className="flex justify-between gap-2">
-                <dt className="text-dark-400">Referencia</dt>
+                <dt className="text-dark-400">Model</dt>
                 <dd className="text-right text-dark-950">{maquinaReferencia || '—'}</dd>
               </div>
               <div className="flex justify-between gap-2">
-                <dt className="text-dark-400">Serie</dt>
+                <dt className="text-dark-400">Serial no.</dt>
                 <dd className="text-right text-dark-950">{maquinaSerie || '—'}</dd>
               </div>
               <div className="flex justify-between gap-2">
-                <dt className="text-dark-400">Valor comercial</dt>
+                <dt className="text-dark-400">Market value</dt>
                 <dd className="text-right text-dark-950">{formatCurrency(maquinaValor)}</dd>
               </div>
             </dl>

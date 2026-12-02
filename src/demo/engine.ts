@@ -45,36 +45,36 @@ export function reiniciarDemo() {
 
 // ---------------- Constantes de negocio ----------------
 export const ETAPA_ETIQUETAS: Record<number, string> = {
-  0: 'Fuera del funnel',
-  1: 'Aprobación',
-  2: 'Firma contrato',
-  3: 'Certificado',
-  4: 'Data máquina',
-  5: 'Firma GM',
-  6: 'Activación',
-  7: 'Desembolso',
-  8: 'Cobranza',
+  0: 'Out of funnel',
+  1: 'Approval',
+  2: 'Contract signing',
+  3: 'Certificate',
+  4: 'Machine data',
+  5: 'Collateral signing',
+  6: 'Activation',
+  7: 'Disbursement',
+  8: 'Collections',
 }
 
 // En producción son personas; en la demo se muestran como áreas.
 export const ETAPA_RESPONSABLES: Record<number, string> = {
-  1: 'Riesgo de crédito',
-  2: 'Cliente / Partner',
-  3: 'Backoffice',
-  4: 'Operaciones',
-  5: 'Operaciones',
-  6: 'Activaciones',
-  7: 'Tesorería',
-  8: 'Cobranza',
+  1: 'Credit risk',
+  2: 'Client / Partner',
+  3: 'Back office',
+  4: 'Operations',
+  5: 'Operations',
+  6: 'Activations',
+  7: 'Treasury',
+  8: 'Collections',
 }
 
-const APROBADOS = ['Aprobado - En Firma', 'Aprobado - Firmado', 'Aprobado - Pagado', 'Aprobado - Activo']
+const APROBADOS = ['Approved - Signing', 'Approved - Signed', 'Approved - Paid', 'Approved - Active']
 const ID_LEGACY_MAX = 35
 
 const SOLICITUDES_EDITABLES: Record<string, unknown[] | null> = {
-  estado_aprobacion: ['Pendiente de autorización', 'Aprobado - Activo', 'Aprobado - En Firma', 'Aprobado - Firmado', 'Rechazado'],
+  estado_aprobacion: ['Pending authorization', 'Approved - Active', 'Approved - Signing', 'Approved - Signed', 'Rejected'],
   tiene_gm: [true, false],
-  activar: ['Pendiente', 'Activado'],
+  activar: ['Pending', 'Activated'],
   proceso_activo: [true, false],
   maquina_tipo_bien: null,
   maquina_referencia: null,
@@ -105,10 +105,10 @@ function maquinaIncompleta(s: SolicitudRow) {
 // ---------------- v_etapa_activa ----------------
 export function etapaActiva(s: SolicitudRow): number {
   const d = desembolsoDe(s.loan_id)
-  if (s.estado_aprobacion === 'Rechazado') return 0
+  if (s.estado_aprobacion === 'Rejected') return 0
   if (s.proceso_activo === false) return 0
   if (s.loan_id != null) {
-    if (d?.estado_desembolso === 'Desembolsado') return 8
+    if (d?.estado_desembolso === 'Disbursed') return 8
     if (s.id_solicitud <= ID_LEGACY_MAX) return 7
     if (s.tiene_gm && maquinaIncompleta(s)) return 4
     if (s.tiene_gm && s.gm_firmada_url == null) return 5
@@ -116,7 +116,7 @@ export function etapaActiva(s: SolicitudRow): number {
   }
   if (s.estado_aprobacion == null || !APROBADOS.includes(s.estado_aprobacion)) return 1
   if (s.url_contrato_firmado == null) return 2
-  if (s.estado_certificado !== 'Completado') return 3
+  if (s.estado_certificado !== 'Completed') return 3
   if (s.tiene_gm && maquinaIncompleta(s)) return 4
   if (s.tiene_gm && s.gm_firmada_url == null) return 5
   return 6
@@ -196,7 +196,7 @@ function coincideBusqueda(r: { nombre_razon_social: string; numero_documento: st
 }
 
 export function getFunnel(etapa: number, partnerId?: number, search?: string) {
-  if (!(etapa >= 1 && etapa <= 8)) throw new DemoHttpError(422, 'invalid_etapa', 'etapa_num debe estar entre 1 y 8')
+  if (!(etapa >= 1 && etapa <= 8)) throw new DemoHttpError(422, 'invalid_etapa', 'etapa_num must be between 1 and 8')
   const rows = getDb()
     .solicitudes.map(vistaEtapa)
     .filter((r) => r.etapa_num === etapa)
@@ -255,32 +255,32 @@ export function calcularRiesgos() {
       out.push({ ...base, tipo_riesgo: tipo, descripcion, etapa_saltada: etapa, responsable_notificar: resp, detectado_en: detectado })
 
     // R1
-    if (s.loan_id && s.tiene_gm && s.gm_firmada_url == null && d?.estado_desembolso !== 'Desembolsado' && !legacy)
-      add('activado_sin_gm_firmada', 'Activado sin GM firmada', 'Etapa 5 saltada', 'Operaciones', s.updated_at)
+    if (s.loan_id && s.tiene_gm && s.gm_firmada_url == null && d?.estado_desembolso !== 'Disbursed' && !legacy)
+      add('activado_sin_gm_firmada', 'Activated without signed collateral', 'Stage 5 skipped', 'Operations', s.updated_at)
     // R2
     if (s.loan_id && s.tiene_gm && maquinaIncompleta(s) && !legacy)
-      add('activado_sin_data_maquina', 'Activado sin data de máquina completa', 'Etapa 4 saltada', 'Operaciones', s.updated_at)
+      add('activado_sin_data_maquina', 'Activated without complete machine data', 'Stage 4 skipped', 'Operations', s.updated_at)
     // R3
-    if (s.loan_id && s.tiene_gm === false && s.estado_certificado !== 'Completado')
-      add('activado_sin_certificado', 'Activado sin certificado completado', 'Etapa 3 saltada', 'Backoffice', s.updated_at)
+    if (s.loan_id && s.tiene_gm === false && s.estado_certificado !== 'Completed')
+      add('activado_sin_certificado', 'Activated without a completed certificate', 'Stage 3 skipped', 'Back office', s.updated_at)
     // R4
-    if (d && d.estado_desembolso === 'Pendiente' && parseFecha(d.fecha_desembolso_aprox) < hoy)
+    if (d && d.estado_desembolso === 'Pending' && parseFecha(d.fecha_desembolso_aprox) < hoy)
       add(
         'desembolso_vencido_pendiente',
-        `Desembolso vencido y pendiente (${diffDays(hoy, parseFecha(d.fecha_desembolso_aprox))} días)`,
-        'Etapa 7 estancada',
-        'Tesorería',
+        `Disbursement overdue and still pending (${diffDays(hoy, parseFecha(d.fecha_desembolso_aprox))} days)`,
+        'Stage 7 stalled',
+        'Treasury',
         d.updated_at,
       )
     // R5
     if (s.loan_id && !d)
-      add('loan_sin_registro_desembolso', 'Existe LOAN ID pero no hay fila en Desembolsos -- revisar integridad del sync', 'Dato faltante, no etapa saltada', 'Tesorería', s.updated_at)
+      add('loan_sin_registro_desembolso', 'LOAN ID exists but there is no Disbursements row — check sync integrity', 'Missing data, not a skipped stage', 'Treasury', s.updated_at)
     // R6
-    if (s.tiene_gm && s.gm_firmada_url == null && d?.estado_desembolso === 'Desembolsado' && !legacy)
-      add('desembolsado_sin_gm_firmada', 'Desembolsado sin GM firmada -- dinero entregado sin garantía firmada', 'Etapa 5 saltada + ya desembolsado', 'Operaciones', d.updated_at)
+    if (s.tiene_gm && s.gm_firmada_url == null && d?.estado_desembolso === 'Disbursed' && !legacy)
+      add('desembolsado_sin_gm_firmada', 'Disbursed without signed collateral — money out with no enforceable collateral', 'Stage 5 skipped + already disbursed', 'Operations', d.updated_at)
     // R7
-    if (s.confirmacion_cliente === 'No he recibido máquina')
-      add('cliente_niega_recepcion', 'El cliente respondió que no ha recibido la máquina', 'Etapa 6 -- cliente no confirma recepción', 'Activaciones', s.updated_at)
+    if (s.confirmacion_cliente === 'I have not received the machine')
+      add('cliente_niega_recepcion', 'The client replied they have not received the machine', 'Stage 6 — client does not confirm delivery', 'Activations', s.updated_at)
   }
   return out
 }
@@ -310,7 +310,7 @@ export function getInicio() {
       total: conteo[n] ?? 0,
     })),
     total_riesgos: riesgos.length,
-    total_en_mora: getDb().prestamos.filter((p) => p.estado_cobranza === 'EN MORA').length,
+    total_en_mora: getDb().prestamos.filter((p) => p.estado_cobranza === 'OVERDUE').length,
     total_desembolsos_vencidos: riesgos.filter((r) => r.tipo_riesgo === 'desembolso_vencido_pendiente').length,
   }
 }
@@ -341,7 +341,7 @@ export function getStats(desde?: string, hasta?: string, agruparPorAlias?: boole
     let total = 0
     const desembolsados = new Set<string>()
     for (const d of desembolsos) {
-      if (d.estado_desembolso !== 'Desembolsado' || partnerDeSolicitud.get(d.id_solicitud) !== pa.partner_id) continue
+      if (d.estado_desembolso !== 'Disbursed' || partnerDeSolicitud.get(d.id_solicitud) !== pa.partner_id) continue
       if (filtraFecha) {
         const f = d.fecha_desembolso_real
         if (!f || (desde && f < desde) || (hasta && f > hasta)) continue
@@ -350,7 +350,7 @@ export function getStats(desde?: string, hasta?: string, agruparPorAlias?: boole
       desembolsados.add(d.loan_id)
     }
     const delPartner = prestamos.filter((p) => partnerDeLoan.get(p.loan_id) === pa.partner_id)
-    const enMora = delPartner.filter((p) => p.estado_cobranza === 'EN MORA')
+    const enMora = delPartner.filter((p) => p.estado_cobranza === 'OVERDUE')
     return {
       partner_id: pa.partner_id,
       razon_social: pa.razon_social,
@@ -360,7 +360,7 @@ export function getStats(desde?: string, hasta?: string, agruparPorAlias?: boole
       prestamos_desembolsados: desembolsados.size,
       prestamos_en_mora: enMora.length,
       saldo_total_mora: enMora.reduce((acc, p) => acc + p.saldo_mora, 0),
-      prestamos_al_dia: delPartner.filter((p) => p.estado_cobranza === 'AL DÍA' || p.estado_cobranza === 'VENCE HOY').length,
+      prestamos_al_dia: delPartner.filter((p) => p.estado_cobranza === 'CURRENT' || p.estado_cobranza === 'DUE TODAY').length,
     }
   })
 
@@ -395,7 +395,7 @@ export function getStats(desde?: string, hasta?: string, agruparPorAlias?: boole
 function estadoNodo(etapa: number, actual: number, s: SolicitudRow) {
   if (etapa > actual) return 'pendiente'
   if (etapa === actual) return 'actual'
-  if (etapa === 3 && s.estado_certificado !== 'Completado') return 'saltada'
+  if (etapa === 3 && s.estado_certificado !== 'Completed') return 'saltada'
   if (etapa === 4 && s.tiene_gm && maquinaIncompleta(s)) return 'saltada'
   if (etapa === 5 && s.tiene_gm && !s.gm_firmada_url) return 'saltada'
   return 'completado'
@@ -432,13 +432,13 @@ function construirDetalle(s: SolicitudRow) {
 
 export function getDetallePorLoan(loanId: string) {
   const s = getDb().solicitudes.find((x) => x.loan_id === loanId)
-  if (!s) throw new DemoHttpError(404, 'not_found', `No existe solicitud con loan_id ${loanId}`)
+  if (!s) throw new DemoHttpError(404, 'not_found', `No application with loan_id ${loanId}`)
   return construirDetalle(s)
 }
 
 export function getDetallePorSolicitud(id: number) {
   const s = getDb().solicitudes.find((x) => x.id_solicitud === id)
-  if (!s) throw new DemoHttpError(404, 'not_found', `No existe solicitud con id_solicitud ${id}`)
+  if (!s) throw new DemoHttpError(404, 'not_found', `No application with id ${id}`)
   return construirDetalle(s)
 }
 
@@ -460,17 +460,17 @@ function crearPrestamo(s: SolicitudRow): string {
   const loanId = `P-${data.siguiente_loan++}`
   const hoy = hoyLocal()
   s.loan_id = loanId
-  s.estado_aprobacion = 'Aprobado - Activo'
+  s.estado_aprobacion = 'Approved - Active'
   const prestamo: PrestamoRow = {
     loan_id: loanId,
     id_solicitud: s.id_solicitud,
     fecha_activacion: iso(hoy),
     capital_original: s.saldo_capital,
     plazo_cuotas: s.plazo,
-    modalidad: 'CUOTA',
+    modalidad: 'INSTALLMENT',
     tasa_ea: 0.2748,
     fecha_primer_pago: iso(addDays(hoy, 30)),
-    estado_cobranza: 'AL DÍA',
+    estado_cobranza: 'CURRENT',
     dias_mora: 0,
     saldo_capital_vigente: s.saldo_capital,
     saldo_mora: 0,
@@ -490,7 +490,7 @@ function crearPrestamo(s: SolicitudRow): string {
     dias_retraso_desembolso: null,
     fecha_desembolso_aprox: iso(addDays(hoy, 2)),
     fecha_desembolso_real: null,
-    estado_desembolso: 'Pendiente',
+    estado_desembolso: 'Pending',
     tiene_gm_desembolso: s.tiene_gm,
     comprobante_url: null,
     updated_at: ahoraTs(),
@@ -501,12 +501,12 @@ function crearPrestamo(s: SolicitudRow): string {
 }
 
 export function patchSolicitud(id: number, field: string, rawValue: unknown) {
-  if (!(field in SOLICITUDES_EDITABLES)) throw new DemoHttpError(422, 'validation_error', `Campo '${field}' no es editable`)
+  if (!(field in SOLICITUDES_EDITABLES)) throw new DemoHttpError(422, 'validation_error', `Field '${field}' is not editable`)
   const permitidos = SOLICITUDES_EDITABLES[field]
   if (permitidos && !permitidos.includes(rawValue))
-    throw new DemoHttpError(422, 'validation_error', `Valor '${String(rawValue)}' no permitido para '${field}'`)
+    throw new DemoHttpError(422, 'validation_error', `Value '${String(rawValue)}' not allowed for '${field}'`)
   const s = getDb().solicitudes.find((x) => x.id_solicitud === id)
-  if (!s) throw new DemoHttpError(404, 'not_found', `No existe la solicitud ${id}`)
+  if (!s) throw new DemoHttpError(404, 'not_found', `Application ${id} does not exist`)
 
   const value = normalizarValor(field, rawValue)
   ;(s as unknown as Record<string, unknown>)[field] = value
@@ -515,11 +515,11 @@ export function patchSolicitud(id: number, field: string, rawValue: unknown) {
   // Al aprobar, el flujo real genera y envía el link de firma del contrato.
   if (field === 'estado_aprobacion' && APROBADOS.includes(value as string) && !s.url_firma_contrato) {
     s.url_firma_contrato = `/demo/documento.html?tipo=firma-contrato&id=${id}`
-    s.estado_contrato = 'Enviado'
+    s.estado_contrato = 'Sent'
   }
 
   const result: Record<string, unknown> = { ok: true, id_solicitud: id, field, new_value: value, sheet_sync: 'success' }
-  if (field === 'activar' && value === 'Activado') {
+  if (field === 'activar' && value === 'Activated') {
     if (!s.loan_id) result.loan_id = crearPrestamo(s)
     result.activar_webhook = 'success'
   }
@@ -528,14 +528,14 @@ export function patchSolicitud(id: number, field: string, rawValue: unknown) {
 }
 
 export function patchPrestamo(loanId: string, field: string, value: unknown, fechaReal?: string) {
-  if (field !== 'estado_desembolso' || !['Pendiente', 'Desembolsado'].includes(value as string))
-    throw new DemoHttpError(422, 'validation_error', `Campo '${field}' no es editable`)
+  if (field !== 'estado_desembolso' || !['Pending', 'Disbursed'].includes(value as string))
+    throw new DemoHttpError(422, 'validation_error', `Field '${field}' is not editable`)
   const d = desembolsoDe(loanId)
-  if (!d) throw new DemoHttpError(404, 'not_found', `No existe desembolso para el préstamo ${loanId}`)
+  if (!d) throw new DemoHttpError(404, 'not_found', `No disbursement for loan ${loanId}`)
   d.estado_desembolso = value as string
   d.updated_at = ahoraTs()
   const p = prestamoDe(loanId)
-  if (value === 'Desembolsado') {
+  if (value === 'Disbursed') {
     const hoy = hoyLocal()
     d.fecha_desembolso_real = fechaReal ?? iso(hoy)
     d.dias_retraso_desembolso = Math.max(0, diffDays(parseFecha(d.fecha_desembolso_real), parseFecha(d.fecha_desembolso_aprox)))
@@ -544,7 +544,7 @@ export function patchPrestamo(loanId: string, field: string, value: unknown, fec
       p.fecha_desembolso = d.fecha_desembolso_real
       p.fecha_primer_pago = iso(addDays(hoy, 30))
       p.proxima_fecha_pago = p.fecha_primer_pago
-      p.estado_cobranza = 'AL DÍA'
+      p.estado_cobranza = 'CURRENT'
     }
   }
   guardar()
@@ -553,6 +553,6 @@ export function patchPrestamo(loanId: string, field: string, value: unknown, fec
 
 export function reenviarMensajes(id: number) {
   if (!getDb().solicitudes.some((s) => s.id_solicitud === id))
-    throw new DemoHttpError(404, 'not_found', `No existe la solicitud ${id}`)
+    throw new DemoHttpError(404, 'not_found', `Application ${id} does not exist`)
   return { ok: true, id_solicitud: id, reenviado_en: new Date().toISOString() }
 }

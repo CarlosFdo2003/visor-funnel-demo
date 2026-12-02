@@ -10,10 +10,10 @@ interface BloqueGMProps {
 export function BloqueGM({ enlaceGm, gmFirmadaUrl, timestampGm }: BloqueGMProps) {
   return (
     <div className="rounded-xl border border-dark-100 bg-white p-4">
-      <h3 className="mb-3 text-sm font-semibold text-dark-950">Garantía mobiliaria (GM)</h3>
+      <h3 className="mb-3 text-sm font-semibold text-dark-950">Collateral agreement</h3>
       <dl className="space-y-2 text-sm">
         <div className="flex items-center justify-between">
-          <dt className="text-dark-400">Link para firmar</dt>
+          <dt className="text-dark-400">Signing link</dt>
           <dd>
             {enlaceGm ? (
               <a
@@ -22,7 +22,7 @@ export function BloqueGM({ enlaceGm, gmFirmadaUrl, timestampGm }: BloqueGMProps)
                 rel="noreferrer"
                 className="flex items-center gap-1 text-tertiary-600 hover:text-tertiary-700"
               >
-                Ver <ExternalLink className="h-3 w-3" />
+                View <ExternalLink className="h-3 w-3" />
               </a>
             ) : (
               <span className="text-dark-300">—</span>
@@ -30,7 +30,7 @@ export function BloqueGM({ enlaceGm, gmFirmadaUrl, timestampGm }: BloqueGMProps)
           </dd>
         </div>
         <div className="flex items-center justify-between">
-          <dt className="text-dark-400">GM firmada</dt>
+          <dt className="text-dark-400">Signed agreement</dt>
           <dd>
             {gmFirmadaUrl ? (
               <a
@@ -39,15 +39,15 @@ export function BloqueGM({ enlaceGm, gmFirmadaUrl, timestampGm }: BloqueGMProps)
                 rel="noreferrer"
                 className="flex items-center gap-1 text-primary-600 hover:text-primary-700"
               >
-                Ver <ExternalLink className="h-3 w-3" />
+                View <ExternalLink className="h-3 w-3" />
               </a>
             ) : (
-              <span className="text-warning-600">Sin firmar</span>
+              <span className="text-warning-600">Unsigned</span>
             )}
           </dd>
         </div>
         <div className="flex items-center justify-between">
-          <dt className="text-dark-400">Fecha de firma</dt>
+          <dt className="text-dark-400">Signed on</dt>
           <dd className="text-dark-950">{formatDateTime(timestampGm)}</dd>
         </div>
       </dl>

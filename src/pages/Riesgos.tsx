@@ -21,7 +21,7 @@ export function Riesgos() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-dark-950">Riesgos</h1>
+        <h1 className="text-2xl font-bold text-dark-950">Risks</h1>
         <label className="flex items-center gap-2 text-sm text-dark-500">
           <input
             type="checkbox"
@@ -29,7 +29,7 @@ export function Riesgos() {
             onChange={(e) => setOcultarLegacy(e.target.checked)}
             className="rounded border-dark-300"
           />
-          Ocultar legacy pre-migración
+          Hide pre-migration legacy
         </label>
       </div>
 
@@ -37,7 +37,7 @@ export function Riesgos() {
 
       <details className="group rounded-xl border border-dark-100 bg-white px-4 py-2 text-sm">
         <summary className="cursor-pointer select-none py-1 font-medium text-dark-700">
-          Ver las 7 reglas de detección
+          See the 7 detection rules
         </summary>
         <dl className="grid gap-x-6 gap-y-2 py-2 md:grid-cols-2">
           {Object.entries(DESCRIPCION_TIPO_RIESGO).map(([tipo, desc]) => (
@@ -49,8 +49,8 @@ export function Riesgos() {
         </dl>
       </details>
 
-      {isLoading && <LoadingSpinner label="Cargando riesgos..." />}
-      {error && <p className="text-error-600">No se pudieron cargar los riesgos.</p>}
+      {isLoading && <LoadingSpinner label="Loading risks..." />}
+      {error && <p className="text-error-600">Could not load risks.</p>}
 
       {data && (
         <div className="overflow-x-auto rounded-xl border border-dark-100 bg-white">
@@ -58,12 +58,12 @@ export function Riesgos() {
             <thead className="border-b border-dark-100 bg-dark-50 text-xs font-semibold uppercase text-dark-400">
               <tr>
                 <th className="px-3 py-2">ID</th>
-                <th className="px-3 py-2">Nombre</th>
+                <th className="px-3 py-2">Client</th>
                 <th className="px-3 py-2">Partner</th>
-                <th className="px-3 py-2">Tipo de riesgo</th>
-                <th className="px-3 py-2">Descripción</th>
-                <th className="px-3 py-2">Responsable</th>
-                <th className="px-3 py-2">Detectado</th>
+                <th className="px-3 py-2">Risk type</th>
+                <th className="px-3 py-2">Description</th>
+                <th className="px-3 py-2">Owner</th>
+                <th className="px-3 py-2">Detected</th>
               </tr>
             </thead>
             <tbody>
@@ -107,7 +107,7 @@ export function Riesgos() {
             </tbody>
           </table>
           {data.items.length === 0 && (
-            <p className="py-12 text-center text-dark-400">Sin riesgos activos.</p>
+            <p className="py-12 text-center text-dark-400">No active risks.</p>
           )}
         </div>
       )}

@@ -43,7 +43,7 @@ function ChipItem({
           : 'cursor-default bg-error-100 text-error-600',
       )}
     >
-      {label} · {ok ? 'Ver' : 'Falta'}
+      {label} · {ok ? 'View' : 'Missing'}
     </button>
   )
 }
@@ -68,23 +68,23 @@ export function ChecklistEntrega({
   className,
 }: ChecklistEntregaProps) {
   const [imagenAbierta, setImagenAbierta] = useState<ImagenAbierta | null>(null)
-  const confirmoOk = confirmacionCliente === 'Confirmo que la recibí'
-  const negoRecepcion = confirmacionCliente === 'No he recibido máquina'
+  const confirmoOk = confirmacionCliente === 'I confirm I received it'
+  const negoRecepcion = confirmacionCliente === 'I have not received the machine'
 
   return (
     <>
       <div className={clsx('flex flex-wrap gap-1.5', className)}>
-        <ChipItem label="Acta de entrega" url={actaUrl} onAbrir={setImagenAbierta} />
-        <ChipItem label="Fotos máquina" url={fotoMaquinaUrl} onAbrir={setImagenAbierta} />
-        <ChipItem label="Fotos local" url={fotoLocalUrl} onAbrir={setImagenAbierta} />
+        <ChipItem label="Delivery certificate" url={actaUrl} onAbrir={setImagenAbierta} />
+        <ChipItem label="Machine photos" url={fotoMaquinaUrl} onAbrir={setImagenAbierta} />
+        <ChipItem label="Storefront photos" url={fotoLocalUrl} onAbrir={setImagenAbierta} />
         <span
           className={clsx(
             'rounded-full px-2.5 py-1 text-xs font-medium',
             confirmoOk ? 'bg-primary-100 text-primary-700' : 'bg-error-100 text-error-600',
           )}
         >
-          Confirmación cliente ·{' '}
-          {confirmoOk ? 'Confirmó' : negoRecepcion ? 'No recibió' : 'Falta'}
+          Client confirmation ·{' '}
+          {confirmoOk ? 'Confirmed' : negoRecepcion ? 'Not received' : 'Missing'}
         </span>
       </div>
 

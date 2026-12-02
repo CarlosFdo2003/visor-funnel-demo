@@ -30,7 +30,7 @@ export function Stats() {
         <h1 className="text-2xl font-bold text-dark-950">Stats</h1>
         <div className="flex items-end gap-3">
           <div>
-            <label className="mb-1 block text-xs text-dark-400">Desde</label>
+            <label className="mb-1 block text-xs text-dark-400">From</label>
             <input
               type="date"
               value={desde}
@@ -39,7 +39,7 @@ export function Stats() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs text-dark-400">Hasta</label>
+            <label className="mb-1 block text-xs text-dark-400">To</label>
             <input
               type="date"
               value={hasta}
@@ -54,31 +54,31 @@ export function Stats() {
               onChange={(e) => setAgruparPorAlias(e.target.checked)}
               className="rounded border-dark-300"
             />
-            Agrupar por alias
+            Group by brand
           </label>
         </div>
       </div>
 
       <PanelRiesgo clave="stats" explicacion={EXPLICACION_STATS} />
 
-      {isLoading && <LoadingSpinner label="Cargando stats..." />}
-      {error && <p className="text-error-600">No se pudieron cargar las estadísticas.</p>}
+      {isLoading && <LoadingSpinner label="Loading stats..." />}
+      {error && <p className="text-error-600">Could not load stats.</p>}
 
       {data && (
         <>
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-            <KpiCard label="Total desembolsado" value={formatCurrency(data.kpis.total_desembolsado)} />
+            <KpiCard label="Total disbursed" value={formatCurrency(data.kpis.total_desembolsado)} />
             <KpiCard
-              label="Préstamos activos"
+              label="Active loans"
               value={String(data.kpis.prestamos_activos)}
               accent="tertiary"
             />
             <KpiCard
-              label="Cartera en mora"
+              label="Overdue balance"
               value={formatCurrency(data.kpis.cartera_en_mora)}
               accent="warning"
             />
-            <KpiCard label="Total en mora" value={String(data.kpis.total_en_mora)} accent="warning" />
+            <KpiCard label="Overdue loans" value={String(data.kpis.total_en_mora)} accent="warning" />
           </div>
 
           <GraficoDesembolsos partners={data.partners} />

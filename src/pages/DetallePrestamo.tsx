@@ -15,8 +15,8 @@ export function DetallePrestamo() {
     enabled: !!loanId,
   })
 
-  if (isLoading) return <LoadingSpinner label="Cargando préstamo..." />
-  if (error || !data) return <p className="text-error-600">No se pudo cargar el préstamo.</p>
+  if (isLoading) return <LoadingSpinner label="Loading loan..." />
+  if (error || !data) return <p className="text-error-600">Could not load the loan.</p>
 
   return (
     <div className="space-y-4">

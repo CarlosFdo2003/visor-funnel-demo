@@ -1,23 +1,18 @@
 import { useNavigate } from 'react-router-dom'
-import { api, ApiError } from '../lib/api'
+import { api } from '../lib/api'
 import { clearToken, isAuthenticated, setToken } from '../lib/auth'
 
 export function useAuth() {
   const navigate = useNavigate()
 
-  async function login(
-    password: string,
-    password2: string,
-  ): Promise<{ ok: true } | { ok: false; message: string }> {
+  // DEMO: no credentials. Production uses a two-password login backed by a JWT.
+  async function enterDemo(): Promise<boolean> {
     try {
-      const { access_token } = await api.auth.login(password, password2)
+      const { access_token } = await api.auth.login('demo', 'demo')
       setToken(access_token)
-      return { ok: true }
-    } catch (err) {
-      if (err instanceof ApiError && err.status === 401) {
-        return { ok: false, message: 'Contraseña incorrecta' }
-      }
-      return { ok: false, message: 'Error de conexión, intenta de nuevo' }
+      return true
+    } catch {
+      return false
     }
   }
 
@@ -26,5 +21,5 @@ export function useAuth() {
     navigate('/login')
   }
 
-  return { login, logout, isAuthenticated: isAuthenticated() }
+  return { enterDemo, logout, isAuthenticated: isAuthenticated() }
 }

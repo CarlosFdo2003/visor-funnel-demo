@@ -14,10 +14,10 @@ export function BloqueContrato({
 }: BloqueContratoProps) {
   return (
     <div className="rounded-xl border border-dark-100 bg-white p-4">
-      <h3 className="mb-3 text-sm font-semibold text-dark-950">Contrato</h3>
+      <h3 className="mb-3 text-sm font-semibold text-dark-950">Contract</h3>
       <dl className="space-y-2 text-sm">
         <div className="flex items-center justify-between">
-          <dt className="text-dark-400">Link para firmar</dt>
+          <dt className="text-dark-400">Signing link</dt>
           <dd>
             {urlFirmaContrato ? (
               <a
@@ -26,7 +26,7 @@ export function BloqueContrato({
                 rel="noreferrer"
                 className="flex items-center gap-1 text-tertiary-600 hover:text-tertiary-700"
               >
-                Ver <ExternalLink className="h-3 w-3" />
+                View <ExternalLink className="h-3 w-3" />
               </a>
             ) : (
               <span className="text-dark-300">—</span>
@@ -34,7 +34,7 @@ export function BloqueContrato({
           </dd>
         </div>
         <div className="flex items-center justify-between">
-          <dt className="text-dark-400">Contrato firmado</dt>
+          <dt className="text-dark-400">Signed contract</dt>
           <dd>
             {urlContratoFirmado ? (
               <a
@@ -43,15 +43,15 @@ export function BloqueContrato({
                 rel="noreferrer"
                 className="flex items-center gap-1 text-primary-600 hover:text-primary-700"
               >
-                Ver <ExternalLink className="h-3 w-3" />
+                View <ExternalLink className="h-3 w-3" />
               </a>
             ) : (
-              <span className="text-dark-300">Pendiente</span>
+              <span className="text-dark-300">Pending</span>
             )}
           </dd>
         </div>
         <div className="flex items-center justify-between">
-          <dt className="text-dark-400">Fecha de firma</dt>
+          <dt className="text-dark-400">Signed on</dt>
           <dd className="text-dark-950">{formatDateTime(timestampFirma)}</dd>
         </div>
       </dl>

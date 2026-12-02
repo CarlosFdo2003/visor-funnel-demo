@@ -42,18 +42,18 @@ export function usePatchSolicitud() {
       context?.previous.forEach(([key, data]) => {
         queryClient.setQueryData(key, data)
       })
-      show('No se pudo guardar el cambio. Se revirtió.', 'error')
+      show('Could not save the change. It was reverted.', 'error')
     },
     onSuccess: (result, vars) => {
       const body = result as { sheet_sync?: string; warning?: string; loan_id?: string }
       if (body?.sheet_sync === 'failed') {
-        show(body.warning ?? 'Se guardó pero no se reflejó en el Sheet todavía.', 'warning')
+        show(body.warning ?? 'Saved, but not reflected in the Sheet yet.', 'warning')
       } else if (vars.field === 'activar' && body?.loan_id) {
-        show(`Activada. Make creó el préstamo ${body.loan_id} y lo envió a Tesorería.`, 'success')
+        show(`Activated. Make created loan ${body.loan_id} and sent it to Treasury.`, 'success')
       } else if (vars.field === 'proceso_activo') {
-        show('Solicitud marcada como desistida.', 'success')
+        show('Application marked as withdrawn.', 'success')
       } else {
-        show('Guardado en el visor y en el Sheet.', 'success')
+        show('Saved to the app and the Sheet.', 'success')
       }
     },
     onSettled: () => {

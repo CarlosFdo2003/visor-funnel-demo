@@ -10,22 +10,22 @@ interface BloqueMaquinaProps {
 export function BloqueMaquina({ tipoBien, referencia, serie, valor }: BloqueMaquinaProps) {
   return (
     <div className="rounded-xl border border-dark-100 bg-white p-4">
-      <h3 className="mb-3 text-sm font-semibold text-dark-950">Máquina</h3>
+      <h3 className="mb-3 text-sm font-semibold text-dark-950">Machine</h3>
       <dl className="grid grid-cols-2 gap-3 text-sm">
         <div>
-          <dt className="text-dark-400">Tipo de bien</dt>
+          <dt className="text-dark-400">Asset type</dt>
           <dd className="text-dark-950">{tipoBien ?? '—'}</dd>
         </div>
         <div>
-          <dt className="text-dark-400">Referencia</dt>
+          <dt className="text-dark-400">Model</dt>
           <dd className="text-dark-950">{referencia ?? '—'}</dd>
         </div>
         <div>
-          <dt className="text-dark-400">Número de serie</dt>
+          <dt className="text-dark-400">Serial number</dt>
           <dd className="text-dark-950">{serie ?? '—'}</dd>
         </div>
         <div>
-          <dt className="text-dark-400">Valor comercial</dt>
+          <dt className="text-dark-400">Market value</dt>
           <dd className="text-dark-950">{formatCurrency(valor)}</dd>
         </div>
       </dl>

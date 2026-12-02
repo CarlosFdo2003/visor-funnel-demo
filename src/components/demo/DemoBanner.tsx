@@ -14,7 +14,7 @@ export function DemoBanner() {
     reiniciarDemo()
     await queryClient.invalidateQueries()
     setReiniciando(false)
-    show('Demo reiniciada con la data original.', 'success')
+    show('Demo reset to the original data.', 'success')
   }
 
   return (
@@ -22,8 +22,8 @@ export function DemoBanner() {
       <span className="flex items-center gap-2">
         <FlaskConical className="h-3.5 w-3.5 text-primary-400" />
         <span>
-          <strong className="font-semibold text-white">Demo</strong> · Clientes, montos y documentos ficticios.
-          Las acciones funcionan y se guardan solo en este navegador.
+          <strong className="font-semibold text-white">Demo</strong> · Fictional clients, amounts and documents.
+          Actions work and are saved only in this browser.
         </span>
       </span>
       <button
@@ -33,7 +33,7 @@ export function DemoBanner() {
         className="flex items-center gap-1.5 rounded-md px-2 py-0.5 font-medium text-primary-400 hover:bg-dark-800 disabled:opacity-50"
       >
         <RotateCcw className="h-3.5 w-3.5" />
-        Reiniciar demo
+        Reset demo
       </button>
     </div>
   )

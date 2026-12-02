@@ -52,11 +52,11 @@ export async function mockFetch(path: string, method = 'GET', rawBody?: BodyInit
       return ok(e.reenviarMensajes(Number(m[1])))
     }
 
-    return { status: 404, body: { error: { code: 'not_found', message: `Ruta no encontrada: ${p}` } } }
+    return { status: 404, body: { error: { code: 'not_found', message: `Route not found: ${p}` } } }
   } catch (err) {
     if (err instanceof e.DemoHttpError) return { status: err.status, body: { error: { code: err.code, message: err.message } } }
     console.error(err)
-    return { status: 500, body: { error: { code: 'internal_error', message: 'Error inesperado' } } }
+    return { status: 500, body: { error: { code: 'internal_error', message: 'Unexpected error' } } }
   }
 }
 
