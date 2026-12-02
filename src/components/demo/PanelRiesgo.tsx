@@ -43,19 +43,16 @@ export function PanelRiesgo({ clave, explicacion }: { clave: string; explicacion
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-500 text-white">
           <ShieldCheck className="h-4 w-4" />
         </span>
-        <span className="flex-1">
-          <span className="block text-[11px] font-semibold uppercase tracking-wide text-primary-700">
-            What this prevents
-          </span>
-          <span className="block text-sm font-semibold text-dark-950">{explicacion.titulo}</span>
-        </span>
+        <span className="flex-1 text-sm font-semibold text-dark-950">{explicacion.titulo}</span>
         <ChevronDown
           className={clsx('h-4 w-4 text-dark-400 transition-transform duration-200', colapsado && '-rotate-90')}
         />
       </button>
       {!colapsado && (
-        <div className="-mt-1.5 grid gap-4 px-4 pb-3.5 md:grid-cols-[1.1fr_1fr] md:pl-[3.75rem]">
-          <p className="text-sm font-medium leading-relaxed text-error-600">{explicacion.mitiga}</p>
+        <div className="-mt-2 grid gap-4 px-4 pb-3.5 md:grid-cols-[1.1fr_1fr] md:pl-[3.75rem]">
+          <p className="text-sm leading-relaxed text-dark-700">
+            <span className="font-bold text-error-600">What this prevents?</span> {explicacion.mitiga}
+          </p>
           <ul className="space-y-1.5 text-sm text-dark-600">
             {explicacion.como.map((linea) => (
               <li key={linea} className="flex gap-2">
